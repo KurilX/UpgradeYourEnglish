@@ -1,0 +1,25 @@
+{
+  "schema": "cet6-reader/article@1",
+  "id": "the-title-in-kebab-case",
+  "title": "Article Title in English",
+  "subtitle": "Optional one-line English subtitle",
+  "source": "Where the passage comes from",
+  "level": "CET-6",
+  "tags": ["topic-one", "topic-two"],
+  "paragraphs": [
+    {
+      "en": "The English paragraph exactly as it appears in the original text.",
+      "zh": "这一段的中文翻译。",
+      "words": [
+        {
+          "word": "example",
+          "phonetic": "/ɪɡˈzɑːmpl/",
+          "pos": "n.",
+          "zh": "例子；范例",
+          "note": "for example 例如；set an example 树立榜样",
+          "forms": ["examples"]
+        }
+      ]
+    }
+  ]
+}

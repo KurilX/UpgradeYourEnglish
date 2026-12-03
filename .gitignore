@@ -1,0 +1,10 @@
+# 测试产生的临时截图与导出
+tests/_shots/
+tests/_fill/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cet6-reader/article@1",
+  "title": "CET-6 精读本 · 文章格式",
+  "description": "一篇文章的完整数据。批量导入时把多个这样的对象放进数组，或放进 { articles: [...] } 里。词表要求覆盖正文中所有名词/动词/形容词/副词。",
+  "type": "object",
+  "required": ["title", "paragraphs"],
+  "properties": {
+    "schema": { "type": "string", "description": "可选，写 cet6-reader/article@1" },
+    "id": {
+      "type": "string",
+      "description": "文章唯一 id（kebab-case）。留空会自动用标题生成；同 id 再次导入 = 覆盖这篇文章（错题本记录保留）"
+    },
+    "title": { "type": "string", "description": "英文标题" },
+    "subtitle": { "type": "string", "description": "可选：英文副标题" },
+    "source": { "type": "string", "description": "可选：来源，如 2023-12 CET-6 阅读 / Original practice passage" },
+    "level": { "type": "string", "description": "可选：难度，默认 CET-6" },
+    "tags": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+    "paragraphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["en"],
+        "properties": {
+          "en": { "type": "string", "description": "英文原文段落（必填）" },
+          "zh": { "type": "string", "description": "该段中文翻译（可选）" },
+          "words": {
+            "description": "本段词表。应当覆盖本段所有名词/动词/形容词/副词，且每条 zh 非空。数组写法最常用；也兼容 { \"word\": \"中文\" } 词典写法",
+            "oneOf": [
+              { "type": "array", "items": { "$ref": "#/definitions/word" } },
+              {
+                "type": "object",
+                "additionalProperties": { "oneOf": [{ "type": "string" }, { "$ref": "#/definitions/word" }] }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "words": {
+      "description": "可选：整篇文章共享的词表（不分段）。和段落 words 会合并去重",
+      "type": "array",
+      "items": { "$ref": "#/definitions/word" }
+    },
+    "translations": {
+      "description": "可选：整篇译文，数组按段落顺序对齐，或用空行分隔的纯文本",
+      "oneOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "string" }]
+    }
+  },
+  "definitions": {
+    "word": {
+      "type": "object",
+      "required": ["word", "zh"],
+      "properties": {
+        "word": { "type": "string", "description": "词的原形（推荐）或原文拼写" },
+        "zh": { "type": "string", "minLength": 1, "description": "中文释义（必填，不能为空），多个义项用中文分号隔开" },
+        "pos": { "type": "string", "description": "词性，如 n. / v. / adj. / adv." },
+        "phonetic": { "type": "string", "description": "音标，如 /rɪˈzɒlv/" },
+        "note": { "type": "string", "description": "搭配、例句、辨析等提示" },
+        "forms": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "原文里出现的变形，如 collapsed / achievements"
+        }
+      }
+    }
+  }
+}

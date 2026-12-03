@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CET-6 精读本 · English Reader</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#article">跳到文章</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" aria-label="CET-6 精读本">
+      <span class="seal" aria-hidden="true">六</span>
+      <span class="brand-text">
+        <strong>CET·6</strong>
+        <span>精读本 <em>/ Reader</em></span>
+      </span>
+    </div>
+
+    <div class="article-switch">
+      <label class="sr-only" for="article-select">选择文章</label>
+      <select id="article-select" aria-label="选择文章"></select>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-translation" type="button" aria-pressed="false" title="显示 / 隐藏全文翻译（快捷键 T）">显示译文</button>
+      <button class="btn ghost" id="btn-marks" type="button" aria-pressed="true" title="把查过的单词标红，颜色越深查得越多（快捷键 M）">标红</button>
+      <button class="btn ghost book-btn" id="btn-book" type="button" title="打开错题本（快捷键 B）">
+        错题本 <span class="badge" id="book-count">0</span>
+      </button>
+      <button class="btn solid" id="btn-import" type="button">导入 JSON</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="empty" class="empty" hidden>
+    <div class="empty-mark" aria-hidden="true">Aa</div>
+    <h1>还没有文章</h1>
+    <p>导入一份 JSON，或者先加载内置示例，看看这个页面怎么用。</p>
+    <div class="empty-actions">
+      <button class="btn solid" id="btn-empty-import" type="button">导入 JSON</button>
+      <button class="btn ghost" id="btn-empty-sample" type="button">加载示例文章</button>
+    </div>
+  </section>
+
+  <article id="article" class="article" aria-live="polite">
+    <header class="article-head">
+      <div class="kicker">
+        <span id="meta-level">CET-6</span>
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span id="meta-source">Reading practice</span>
+      </div>
+      <h1 id="article-title"></h1>
+      <p id="article-subtitle" class="subtitle" hidden></p>
+      <div class="article-meta">
+        <span id="meta-counts"></span>
+        <span id="meta-looked" class="meta-looked">已查 0 词</span>
+        <button id="btn-coverage" class="coverage-chip" type="button" title="检查正文里还有哪些实词没有中文释义">
+          词表覆盖 <b id="coverage-text">—</b>
+        </button>
+        <span id="article-tags" class="tags"></span>
+        <button id="btn-delete-article" class="link-danger" type="button">删除本文</button>
+      </div>
+    </header>
+
+    <div id="paragraphs" class="paragraphs"></div>
+
+    <footer class="article-foot">
+      <div class="legend" aria-label="查词颜色图例">
+        <span class="legend-label">查词次数</span>
+        <span class="legend-scale">
+          <i class="legend-dot lv1"></i><span>1</span>
+          <i class="legend-dot lv2"></i><span>2</span>
+          <i class="legend-dot lv3"></i><span>3</span>
+          <i class="legend-dot lv4"></i><span>4</span>
+          <i class="legend-dot lv5"></i><span>5+</span>
+        </span>
+        <span class="legend-hint">点任意单词查释义；查过的词会按次数变深。</span>
+      </div>
+      <p class="foot-note">数据只保存在本机浏览器 · 不上传任何内容</p>
+    </footer>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span class="local-chip"><i aria-hidden="true"></i> LOCAL ONLY</span>
+    <span class="site-foot-text">CET-6 精读本 · 一个纯离线的英语精读页</span>
+    <nav class="foot-actions" aria-label="数据与帮助">
+      <button type="button" class="link-btn" id="btn-help">使用说明</button>
+      <button type="button" class="link-btn" id="btn-export-all">导出备份</button>
+      <button type="button" class="link-btn danger" id="btn-reset-all">清空全部数据</button>
+    </nav>
+  </div>
+</footer>
+
+<!-- 单词卡片 -->
+<div id="wordcard" class="wordcard" hidden role="dialog" aria-labelledby="wc-word" aria-describedby="wc-zh">
+  <div class="wc-top">
+    <span class="wc-kicker">WORD CARD</span>
+    <button class="icon-btn" id="wc-close" type="button" aria-label="关闭单词卡片">×</button>
+  </div>
+  <div class="wc-head">
+    <h2 id="wc-word"></h2>
+    <span id="wc-pos" class="wc-pos" hidden></span>
+  </div>
+  <div id="wc-phonetic" class="wc-phon" hidden></div>
+  <div id="wc-form" class="wc-form" hidden></div>
+  <div id="wc-zh" class="wc-zh"></div>
+  <div id="wc-note" class="wc-note" hidden></div>
+  <div id="wc-missing" class="wc-missing" hidden></div>
+  <div id="wc-add-wrap" class="wc-add" hidden>
+    <button class="btn tiny" id="wc-add" type="button">补一个中文释义</button>
+    <form id="wc-add-form" class="wc-add-form" hidden>
+      <div class="wc-add-row">
+        <label class="sr-only" for="wc-add-zh">中文释义</label>
+        <input id="wc-add-zh" class="input" type="text" placeholder="中文释义，如：决心；决定" required>
+        <label class="sr-only" for="wc-add-pos">词性</label>
+        <input id="wc-add-pos" class="input wc-add-pos" type="text" placeholder="词性 v./n.">
+      </div>
+      <div class="wc-add-actions">
+        <button class="btn tiny solid" type="submit">保存</button>
+        <button class="btn tiny ghost" type="button" id="wc-add-cancel">取消</button>
+      </div>
+    </form>
+  </div>
+  <div id="wc-foot" class="wc-foot">
+    <div id="wc-meter" class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <span id="wc-count"></span>
+  </div>
+  <div id="wc-source" class="wc-source"></div>
+</div>
+
+<!-- 错题本抽屉 -->
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-labelledby="drawer-title">
+  <header class="drawer-head">
+    <div>
+      <span class="wc-kicker">MISTAKE BOOK</span>
+      <h2 id="drawer-title">错题本</h2>
+    </div>
+    <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭错题本">×</button>
+  </header>
+  <div class="drawer-tools">
+    <label class="sr-only" for="book-search">搜索单词</label>
+    <input id="book-search" class="input" type="search" placeholder="搜索单词 / 释义…" autocomplete="off">
+    <label class="sr-only" for="book-sort">排序方式</label>
+    <select id="book-sort" class="select">
+      <option value="count">按查看次数</option>
+      <option value="recent">按最近查看</option>
+      <option value="alpha">按字母</option>
+    </select>
+  </div>
+  <p class="drawer-hint">默认只显示英文。点一下单词，中文释义会出现在它旁边。</p>
+  <div id="book-list" class="book-list"></div>
+  <footer class="drawer-foot">
+    <span id="book-summary" class="book-summary"></span>
+    <div class="drawer-foot-actions">
+      <button class="btn tiny ghost" id="btn-export-book" type="button">导出记录</button>
+      <button class="btn tiny danger" id="btn-clear-book" type="button">清空</button>
+    </div>
+  </footer>
+</aside>
+
+<!-- 导入对话框 -->
+<dialog id="import-dialog" class="dialog">
+  <div class="dialog-inner">
+    <header class="dialog-head">
+      <div>
+        <span class="wc-kicker">IMPORT</span>
+        <h2>导入文章 JSON</h2>
+      </div>
+      <button class="icon-btn" id="import-close" type="button" aria-label="关闭导入窗口">×</button>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="导入方式">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-paste" data-tab="paste">粘贴 JSON</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-file" data-tab="file">选择文件</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-prompt" data-tab="prompt">提示词与模板</button>
+    </div>
+
+    <section id="tab-paste" class="tab-panel" role="tabpanel">
+      <p class="panel-hint">粘贴或选择 JSON 文件。支持单篇、文章数组、<code>{ "articles": [...] }</code> 合集、备份文件。<strong>先点「只校验不导入」可以看每篇的段数/词数/覆盖率。</strong></p>
+      <textarea id="import-text" class="textarea" rows="10" spellcheck="false" placeholder='{ "schema": "cet6-reader/collection@1", "articles": [ { "id": "...", "title": "...", "paragraphs": [ { "en": "...", "zh": "...", "words": [ ... ] } ] } ] }'></textarea>
+      <div class="dialog-actions">
+        <button class="btn ghost" id="btn-validate-paste" type="button">只校验不导入</button>
+        <button class="btn solid" id="btn-import-paste" type="button">校验并导入</button>
+      </div>
+    </section>
+
+    <section id="tab-file" class="tab-panel" role="tabpanel" hidden>
+      <label class="dropzone" id="dropzone" for="import-file">
+        <span class="dropzone-title">把 .json 文件拖到这里</span>
+        <span class="dropzone-sub">可多选；单个文件里也可以放多篇</span>
+      </label>
+      <input id="import-file" type="file" accept=".json,application/json" multiple hidden>
+      <p class="panel-hint">提示：也可以把 JSON 文件直接拖到页面任意位置。多个文件会依次导入并汇总结果。</p>
+    </section>
+
+    <section id="tab-prompt" class="tab-panel" role="tabpanel" hidden>
+      <p class="panel-hint">复制下面的提示词交给别的模型。<strong>批量时按批次生成</strong>（一次 1-3 篇），避免长输出被截断；每篇的所有名词、动词、形容词、副词都要求带中文。导入后 <code>id</code> 相同会覆盖旧文章，错题本记录保留。</p>
+
+      <div class="prompt-list">
+        <div class="prompt-card">
+          <div class="prompt-card-main">
+            <h3>① 已有原文 → 全量词表 JSON</h3>
+            <p>手上已有英文原文和中文翻译，让模型按「每个名词/动词/形容词都收」整理成一篇。</p>
+          </div>
+          <button class="btn tiny" type="button" data-copy-prompt="article">复制提示词</button>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-main">
+            <h3>② 批量：多篇一次产出（合集）</h3>
+            <p>给一批原文或一批主题，让模型按合集格式一次返回 1-3 篇，分批导入。</p>
+          </div>
+          <button class="btn tiny" type="button" data-copy-prompt="batch">复制提示词</button>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-main">
+            <h3>③ 已有 JSON → 补全词表并自检</h3>
+            <p>页面「词表覆盖」里能拿到缺失词清单，用这段提示词让模型只补缺的、并回报自检结果。</p>
+          </div>
+          <button class="btn tiny" type="button" data-copy-prompt="expand">复制提示词</button>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-card-main">
+            <h3>④ 只给主题 → 原创文章</h3>
+            <p>没有素材时，让模型按 CET-6 难度先写新文章，同样遵守全量词表规则。</p>
+          </div>
+          <button class="btn tiny" type="button" data-copy-prompt="create">复制提示词</button>
+        </div>
+      </div>
+
+      <details class="template-box">
+        <summary>查看 JSON 格式模板（单篇）</summary>
+        <pre id="template-preview" class="code-block"></pre>
+      </details>
+      <details class="template-box">
+        <summary>查看 JSON 格式模板（批量合集）</summary>
+        <pre id="collection-preview" class="code-block"></pre>
+      </details>
+      <div class="dialog-actions">
+        <button class="btn ghost" type="button" id="btn-copy-template">复制单篇模板</button>
+        <button class="btn ghost" type="button" id="btn-copy-collection">复制合集模板</button>
+        <button class="btn ghost" type="button" id="btn-download-template">下载 template.json</button>
+      </div>
+    </section>
+
+    <div id="import-status" class="import-status" hidden></div>
+  </div>
+</dialog>
+
+<!-- 词表覆盖检查 -->
+<dialog id="coverage-dialog" class="dialog">
+  <div class="dialog-inner">
+    <header class="dialog-head">
+      <div>
+        <span class="wc-kicker">COVERAGE</span>
+        <h2>词表覆盖检查</h2>
+      </div>
+      <button class="icon-btn" id="coverage-close" type="button" aria-label="关闭覆盖检查">×</button>
+    </header>
+    <p id="coverage-summary" class="panel-hint"></p>
+    <div id="coverage-body" class="coverage-body"></div>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" id="btn-copy-missing">复制缺失词清单</button>
+      <button class="btn ghost" type="button" id="btn-copy-prompt-missing">复制「补全词表」提示词</button>
+      <button class="btn solid" id="coverage-ok" type="button">知道了</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 确认对话框 -->
+<dialog id="confirm-dialog" class="dialog dialog-small">
+  <div class="dialog-inner">
+    <span class="wc-kicker">CONFIRM</span>
+    <h2 id="confirm-title">确认操作</h2>
+    <p id="confirm-body" class="confirm-body"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" id="confirm-cancel" type="button">取消</button>
+      <button class="btn solid danger-solid" id="confirm-ok" type="button">确定</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 使用说明 -->
+<dialog id="help-dialog" class="dialog">
+  <div class="dialog-inner">
+    <header class="dialog-head">
+      <div>
+        <span class="wc-kicker">HOW IT WORKS</span>
+        <h2>使用说明</h2>
+      </div>
+      <button class="icon-btn" id="help-close" type="button" aria-label="关闭说明">×</button>
+    </header>
+    <ol class="help-list">
+      <li><strong>导入文章</strong>：用「导入 JSON」粘贴或选择文件。第一次打开会自带一篇示例。</li>
+      <li><strong>阅读</strong>：页面默认只显示英文。点任意单词，旁边弹出中文词卡；点「显示译文」可展开整段翻译。</li>
+      <li><strong>标红</strong>：查过的词会变红，查得越多颜色越深（1 次最浅，5 次以上最深）。「标红」按钮可临时关掉红色。</li>
+      <li><strong>错题本</strong>：自动收集查过的单词，默认只显示英文；点单词才在旁边展开中文。支持搜索、排序、导出。</li>
+      <li><strong>存储</strong>：全部数据在本机浏览器 localStorage，不联网、不上传。换浏览器或清缓存前先「导出备份」。</li>
+    </ol>
+    <div class="shortcut-grid" aria-label="快捷键">
+      <span><kbd>B</kbd> 错题本</span>
+      <span><kbd>T</kbd> 译文</span>
+      <span><kbd>M</kbd> 标红开关</span>
+      <span><kbd>Esc</kbd> 关闭弹层</span>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn solid" id="help-ok" type="button">知道了</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="drop-overlay" class="drop-overlay" hidden>
+  <div class="drop-overlay-inner">
+    <strong>松开导入 JSON</strong>
+    <span>支持文章、文章数组与备份文件</span>
+  </div>
+</div>
+
+<div id="toasts" class="toast-wrap" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/sample-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

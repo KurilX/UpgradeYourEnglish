@@ -1,0 +1,854 @@
+{
+  "schema": "cet6-reader/article@1",
+  "id": "the-quiet-cost-of-noise",
+  "title": "The Quiet Cost of Noise",
+  "subtitle": "What constant sound does to attention",
+  "source": "Original practice passage",
+  "level": "CET-6",
+  "tags": [
+    "science",
+    "attention",
+    "environment"
+  ],
+  "paragraphs": [
+    {
+      "en": "We tend to think of noise as an annoyance rather than a hazard. A rattling air conditioner, a distant motorway, the low hum of an office fridge—none of these feels dangerous. Yet a growing body of research suggests that chronic exposure to moderate noise imposes a measurable cost on concentration, sleep, and even cardiovascular health. The damage is subtle precisely because it is continuous.",
+      "zh": "我们往往把噪音看作烦扰，而不是危害。空调的咔哒声、远处的公路、办公室冰箱的低鸣——这些都不让人觉得危险。然而越来越多的研究表明，长期暴露在中等强度的噪音中，会对注意力、睡眠甚至心血管健康造成可测量的代价。这种伤害之所以不易察觉，恰恰是因为它持续不断。",
+      "words": [
+        {
+          "word": "annoyance",
+          "phonetic": "/əˈnɔɪəns/",
+          "pos": "n.",
+          "zh": "烦扰；令人恼火的事"
+        },
+        {
+          "word": "hazard",
+          "phonetic": "/ˈhæzəd/",
+          "pos": "n.",
+          "zh": "危险；危害",
+          "note": "a health hazard 健康危害"
+        },
+        {
+          "word": "chronic",
+          "phonetic": "/ˈkrɒnɪk/",
+          "pos": "adj.",
+          "zh": "长期的；慢性的",
+          "note": "chronic stress 长期压力"
+        },
+        {
+          "word": "exposure",
+          "phonetic": "/ɪkˈspəʊʒə(r)/",
+          "pos": "n.",
+          "zh": "暴露；接触",
+          "note": "exposure to noise 噪音暴露"
+        },
+        {
+          "word": "impose",
+          "phonetic": "/ɪmˈpəʊz/",
+          "pos": "v.",
+          "zh": "施加；强加",
+          "note": "impose a cost on 给……带来代价",
+          "forms": [
+            "imposes"
+          ]
+        },
+        {
+          "word": "measurable",
+          "phonetic": "/ˈmeʒərəbl/",
+          "pos": "adj.",
+          "zh": "可测量的；显著的"
+        },
+        {
+          "word": "cardiovascular",
+          "phonetic": "/ˌkɑːdiəʊˈvæskjələ(r)/",
+          "pos": "adj.",
+          "zh": "心血管的"
+        },
+        {
+          "word": "subtle",
+          "phonetic": "/ˈsʌtl/",
+          "pos": "adj.",
+          "zh": "微妙的；不易察觉的"
+        },
+        {
+          "word": "tend",
+          "phonetic": "/tend/",
+          "pos": "v.",
+          "zh": "倾向于；往往会",
+          "note": "tend to do 往往做；易于做"
+        },
+        {
+          "word": "think",
+          "phonetic": "/θɪŋk/",
+          "pos": "v.",
+          "zh": "认为；思考",
+          "note": "think of A as B 把 A 看作 B"
+        },
+        {
+          "word": "noise",
+          "phonetic": "/nɔɪz/",
+          "pos": "n.",
+          "zh": "噪音；声响"
+        },
+        {
+          "word": "rather",
+          "phonetic": "/ˈrɑːðə(r)/",
+          "pos": "adv.",
+          "zh": "相当；宁可；（rather than）而不是"
+        },
+        {
+          "word": "yet",
+          "phonetic": "/jet/",
+          "pos": "adv.",
+          "zh": "然而；还，仍然"
+        },
+        {
+          "word": "rattle",
+          "phonetic": "/ˈrætl/",
+          "pos": "v.",
+          "zh": "发出咔哒声；使格格作响",
+          "note": "rattling air conditioner 咔哒作响的空调",
+          "forms": [
+            "rattling"
+          ]
+        },
+        {
+          "word": "air",
+          "phonetic": "/eə(r)/",
+          "pos": "n.",
+          "zh": "空气；（air conditioner）空调"
+        },
+        {
+          "word": "conditioner",
+          "phonetic": "/kənˈdɪʃənə(r)/",
+          "pos": "n.",
+          "zh": "空调机；调节器",
+          "note": "air conditioner 空调"
+        },
+        {
+          "word": "distant",
+          "phonetic": "/ˈdɪstənt/",
+          "pos": "adj.",
+          "zh": "远处的；遥远的"
+        },
+        {
+          "word": "motorway",
+          "phonetic": "/ˈməʊtəweɪ/",
+          "pos": "n.",
+          "zh": "高速公路"
+        },
+        {
+          "word": "low",
+          "phonetic": "/ləʊ/",
+          "pos": "adj.",
+          "zh": "低的；低声的",
+          "note": "low hum 低沉的嗡嗡声"
+        },
+        {
+          "word": "hum",
+          "phonetic": "/hʌm/",
+          "pos": "n.",
+          "zh": "低沉的嗡嗡声；低鸣"
+        },
+        {
+          "word": "office",
+          "phonetic": "/ˈɒfɪs/",
+          "pos": "n.",
+          "zh": "办公室"
+        },
+        {
+          "word": "fridge",
+          "phonetic": "/frɪdʒ/",
+          "pos": "n.",
+          "zh": "冰箱"
+        },
+        {
+          "word": "feel",
+          "phonetic": "/fiːl/",
+          "pos": "v.",
+          "zh": "感觉；给人……的感觉",
+          "note": "feel dangerous 让人觉得危险",
+          "forms": [
+            "feels"
+          ]
+        },
+        {
+          "word": "dangerous",
+          "phonetic": "/ˈdeɪndʒərəs/",
+          "pos": "adj.",
+          "zh": "危险的；有危害的"
+        },
+        {
+          "word": "grow",
+          "phonetic": "/ɡrəʊ/",
+          "pos": "v.",
+          "zh": "增长；增加；变得",
+          "note": "a growing body of 越来越多的",
+          "forms": [
+            "growing"
+          ]
+        },
+        {
+          "word": "body",
+          "phonetic": "/ˈbɒdi/",
+          "pos": "n.",
+          "zh": "身体；主体，大批",
+          "note": "a body of research 一批研究"
+        },
+        {
+          "word": "research",
+          "phonetic": "/rɪˈsɜːtʃ/",
+          "pos": "n.",
+          "zh": "研究；调查"
+        },
+        {
+          "word": "suggest",
+          "phonetic": "/səˈdʒest/",
+          "pos": "v.",
+          "zh": "表明；暗示；建议",
+          "note": "research suggests that 研究表明",
+          "forms": [
+            "suggests"
+          ]
+        },
+        {
+          "word": "moderate",
+          "phonetic": "/ˈmɒdərət/",
+          "pos": "adj.",
+          "zh": "中等的；适度的",
+          "note": "moderate noise 中等强度的噪音"
+        },
+        {
+          "word": "cost",
+          "phonetic": "/kɒst/",
+          "pos": "n.",
+          "zh": "代价；成本",
+          "note": "impose a cost on 给……带来代价"
+        },
+        {
+          "word": "concentration",
+          "phonetic": "/ˌkɒnsnˈtreɪʃn/",
+          "pos": "n.",
+          "zh": "专注；注意力"
+        },
+        {
+          "word": "sleep",
+          "phonetic": "/sliːp/",
+          "pos": "n.",
+          "zh": "睡眠"
+        },
+        {
+          "word": "health",
+          "phonetic": "/helθ/",
+          "pos": "n.",
+          "zh": "健康"
+        },
+        {
+          "word": "damage",
+          "phonetic": "/ˈdæmɪdʒ/",
+          "pos": "n.",
+          "zh": "损害；伤害"
+        },
+        {
+          "word": "even",
+          "phonetic": "/ˈiːvn/",
+          "pos": "adv.",
+          "zh": "甚至；连……都"
+        },
+        {
+          "word": "precisely",
+          "phonetic": "/prɪˈsaɪsli/",
+          "pos": "adv.",
+          "zh": "恰恰；精确地",
+          "note": "precisely because 恰恰因为"
+        },
+        {
+          "word": "continuous",
+          "phonetic": "/kənˈtɪnjuəs/",
+          "pos": "adj.",
+          "zh": "持续不断的；连续的"
+        }
+      ]
+    },
+    {
+      "en": "The mechanism is evolutionary. The brain treats unexpected sound as a possible threat and allocates attention to it, even when the sound is harmless. Each interruption is brief, but the recovery is not: after a distraction, people take several minutes to return to deep focus. In an open-plan office, this cycle can repeat dozens of times an hour, and the resulting fatigue is often attributed to workload rather than to the environment that produced it.",
+      "zh": "其机制是进化意义上的。大脑会把意外声响当作可能的威胁，并给它分配注意力，即使这声音并无害处。每一次打断都很短暂，但恢复并不短暂：被打断之后，人们需要好几分钟才能回到深度专注。在开放式办公室里，这个循环一小时能重复几十次，由此产生的疲惫常被归咎于工作量，而不是造成它的环境。",
+      "words": [
+        {
+          "word": "evolutionary",
+          "phonetic": "/ˌiːvəˈluːʃənri/",
+          "pos": "adj.",
+          "zh": "进化的；演化的"
+        },
+        {
+          "word": "threat",
+          "phonetic": "/θret/",
+          "pos": "n.",
+          "zh": "威胁；恐吓",
+          "note": "pose a threat 构成威胁"
+        },
+        {
+          "word": "allocate",
+          "phonetic": "/ˈæləkeɪt/",
+          "pos": "v.",
+          "zh": "分配；拨给",
+          "note": "allocate attention 分配注意力",
+          "forms": [
+            "allocates"
+          ]
+        },
+        {
+          "word": "interruption",
+          "phonetic": "/ˌɪntəˈrʌpʃn/",
+          "pos": "n.",
+          "zh": "打断；中断"
+        },
+        {
+          "word": "distraction",
+          "phonetic": "/dɪˈstrækʃn/",
+          "pos": "n.",
+          "zh": "分心；使人分心的事物"
+        },
+        {
+          "word": "fatigue",
+          "phonetic": "/fəˈtiːɡ/",
+          "pos": "n.",
+          "zh": "疲劳；疲惫"
+        },
+        {
+          "word": "attribute",
+          "phonetic": "/əˈtrɪbjuːt/",
+          "pos": "v.",
+          "zh": "把……归因于",
+          "note": "attribute A to B 把 A 归因于 B",
+          "forms": [
+            "attributed"
+          ]
+        },
+        {
+          "word": "mechanism",
+          "phonetic": "/ˈmekənɪzəm/",
+          "pos": "n.",
+          "zh": "机制；机理"
+        },
+        {
+          "word": "brain",
+          "phonetic": "/breɪn/",
+          "pos": "n.",
+          "zh": "大脑"
+        },
+        {
+          "word": "treat",
+          "phonetic": "/triːt/",
+          "pos": "v.",
+          "zh": "对待；把……视为",
+          "note": "treat A as B 把 A 当作 B",
+          "forms": [
+            "treats",
+            "treating"
+          ]
+        },
+        {
+          "word": "unexpected",
+          "phonetic": "/ˌʌnɪkˈspektɪd/",
+          "pos": "adj.",
+          "zh": "意外的；出乎意料的"
+        },
+        {
+          "word": "sound",
+          "phonetic": "/saʊnd/",
+          "pos": "n.",
+          "zh": "声音；声响"
+        },
+        {
+          "word": "possible",
+          "phonetic": "/ˈpɒsəbl/",
+          "pos": "adj.",
+          "zh": "可能的；潜在的"
+        },
+        {
+          "word": "attention",
+          "phonetic": "/əˈtenʃn/",
+          "pos": "n.",
+          "zh": "注意力；关注",
+          "note": "allocate attention to 把注意力分配给"
+        },
+        {
+          "word": "even",
+          "phonetic": "/ˈiːvn/",
+          "pos": "adv.",
+          "zh": "甚至；即使"
+        },
+        {
+          "word": "harmless",
+          "phonetic": "/ˈhɑːmləs/",
+          "pos": "adj.",
+          "zh": "无害的"
+        },
+        {
+          "word": "brief",
+          "phonetic": "/briːf/",
+          "pos": "adj.",
+          "zh": "短暂的；简短的"
+        },
+        {
+          "word": "recovery",
+          "phonetic": "/rɪˈkʌvəri/",
+          "pos": "n.",
+          "zh": "恢复；复原"
+        },
+        {
+          "word": "people",
+          "phonetic": "/ˈpiːpl/",
+          "pos": "n.",
+          "zh": "人们；人"
+        },
+        {
+          "word": "take",
+          "phonetic": "/teɪk/",
+          "pos": "v.",
+          "zh": "花费（时间）；拿",
+          "note": "take minutes to do 花好几分钟做"
+        },
+        {
+          "word": "several",
+          "phonetic": "/ˈsevrəl/",
+          "pos": "adj.",
+          "zh": "几个的；数个的"
+        },
+        {
+          "word": "minute",
+          "phonetic": "/ˈmɪnɪt/",
+          "pos": "n.",
+          "zh": "分钟",
+          "forms": [
+            "minutes"
+          ]
+        },
+        {
+          "word": "return",
+          "phonetic": "/rɪˈtɜːn/",
+          "pos": "v.",
+          "zh": "回到；返回；恢复"
+        },
+        {
+          "word": "deep",
+          "phonetic": "/diːp/",
+          "pos": "adj.",
+          "zh": "深的；深度的",
+          "note": "deep focus 深度专注"
+        },
+        {
+          "word": "focus",
+          "phonetic": "/ˈfəʊkəs/",
+          "pos": "n.",
+          "zh": "专注；焦点"
+        },
+        {
+          "word": "open",
+          "phonetic": "/ˈəʊpən/",
+          "pos": "adj.",
+          "zh": "开放的；敞开的",
+          "note": "open-plan office 开放式办公室"
+        },
+        {
+          "word": "plan",
+          "phonetic": "/plæn/",
+          "pos": "n.",
+          "zh": "平面布置；（open-plan）开放式的",
+          "note": "open-plan 无隔断的开放式布局"
+        },
+        {
+          "word": "office",
+          "phonetic": "/ˈɒfɪs/",
+          "pos": "n.",
+          "zh": "办公室"
+        },
+        {
+          "word": "cycle",
+          "phonetic": "/ˈsaɪkl/",
+          "pos": "n.",
+          "zh": "循环；周期"
+        },
+        {
+          "word": "repeat",
+          "phonetic": "/rɪˈpiːt/",
+          "pos": "v.",
+          "zh": "重复；反复发生"
+        },
+        {
+          "word": "dozen",
+          "phonetic": "/ˈdʌzn/",
+          "pos": "n.",
+          "zh": "十几；几十",
+          "note": "dozens of 许多，几十",
+          "forms": [
+            "dozens"
+          ]
+        },
+        {
+          "word": "time",
+          "phonetic": "/taɪm/",
+          "pos": "n.",
+          "zh": "次；倍；时间",
+          "forms": [
+            "times"
+          ]
+        },
+        {
+          "word": "hour",
+          "phonetic": "/ˈaʊə(r)/",
+          "pos": "n.",
+          "zh": "小时"
+        },
+        {
+          "word": "result",
+          "phonetic": "/rɪˈzʌlt/",
+          "pos": "v.",
+          "zh": "导致；产生（结果）",
+          "note": "resulting fatigue 由此产生的疲惫",
+          "forms": [
+            "resulting"
+          ]
+        },
+        {
+          "word": "often",
+          "phonetic": "/ˈɒfn/",
+          "pos": "adv.",
+          "zh": "经常；常常"
+        },
+        {
+          "word": "workload",
+          "phonetic": "/ˈwɜːkləʊd/",
+          "pos": "n.",
+          "zh": "工作量；工作负担"
+        },
+        {
+          "word": "rather",
+          "phonetic": "/ˈrɑːðə(r)/",
+          "pos": "adv.",
+          "zh": "相当；宁可；（rather than）而不是"
+        },
+        {
+          "word": "environment",
+          "phonetic": "/ɪnˈvaɪrənmənt/",
+          "pos": "n.",
+          "zh": "环境；周围状况"
+        },
+        {
+          "word": "produce",
+          "phonetic": "/prəˈdjuːs/",
+          "pos": "v.",
+          "zh": "产生；造成；生产",
+          "forms": [
+            "produced"
+          ]
+        }
+      ]
+    },
+    {
+      "en": "The solutions are unglamorous but effective. Soft furnishings absorb sound; carpets and curtains reduce echo. Headphones playing steady, low-level ambient noise mask sudden spikes more effectively than silence does, because silence makes every disturbance conspicuous. Most importantly, institutions can stop treating quiet as a luxury and start treating it as infrastructure—something designed, funded, and maintained like lighting or heating.",
+      "zh": "解决办法并不光鲜，却很有效。软装能吸收声音；地毯和窗帘能减少回声。播放稳定、低音量环境音的耳机，比安静更能掩盖突然的尖峰，因为安静会让每一次干扰都格外显眼。最重要的是，机构可以不再把安静当成奢侈品，而是开始把它当作基础设施——像照明或供暖一样被设计、拨款和维护。",
+      "words": [
+        {
+          "word": "unglamorous",
+          "phonetic": "/ʌnˈɡlæmərəs/",
+          "pos": "adj.",
+          "zh": "不光鲜的；不起眼的"
+        },
+        {
+          "word": "furnishing",
+          "phonetic": "/ˈfɜːnɪʃɪŋ/",
+          "pos": "n.",
+          "zh": "家具；陈设",
+          "note": "常用复数 furnishings",
+          "forms": [
+            "furnishings"
+          ]
+        },
+        {
+          "word": "absorb",
+          "phonetic": "/əbˈzɔːb/",
+          "pos": "v.",
+          "zh": "吸收；消解"
+        },
+        {
+          "word": "echo",
+          "phonetic": "/ˈekəʊ/",
+          "pos": "n.",
+          "zh": "回声；回响"
+        },
+        {
+          "word": "ambient",
+          "phonetic": "/ˈæmbiənt/",
+          "pos": "adj.",
+          "zh": "环境的；周围的",
+          "note": "ambient noise 环境噪声"
+        },
+        {
+          "word": "conspicuous",
+          "phonetic": "/kənˈspɪkjuəs/",
+          "pos": "adj.",
+          "zh": "显眼的；引人注目的"
+        },
+        {
+          "word": "infrastructure",
+          "phonetic": "/ˈɪnfrəstrʌktʃə(r)/",
+          "pos": "n.",
+          "zh": "基础设施"
+        },
+        {
+          "word": "solution",
+          "phonetic": "/səˈluːʃn/",
+          "pos": "n.",
+          "zh": "解决办法；溶液",
+          "forms": [
+            "solutions"
+          ]
+        },
+        {
+          "word": "effective",
+          "phonetic": "/ɪˈfektɪv/",
+          "pos": "adj.",
+          "zh": "有效的；奏效的"
+        },
+        {
+          "word": "soft",
+          "phonetic": "/sɒft/",
+          "pos": "adj.",
+          "zh": "柔软的；柔和的"
+        },
+        {
+          "word": "sound",
+          "phonetic": "/saʊnd/",
+          "pos": "n.",
+          "zh": "声音；声响"
+        },
+        {
+          "word": "carpet",
+          "phonetic": "/ˈkɑːpɪt/",
+          "pos": "n.",
+          "zh": "地毯",
+          "forms": [
+            "carpets"
+          ]
+        },
+        {
+          "word": "curtain",
+          "phonetic": "/ˈkɜːtn/",
+          "pos": "n.",
+          "zh": "窗帘；帘子",
+          "forms": [
+            "curtains"
+          ]
+        },
+        {
+          "word": "reduce",
+          "phonetic": "/rɪˈdjuːs/",
+          "pos": "v.",
+          "zh": "减少；降低"
+        },
+        {
+          "word": "headphone",
+          "phonetic": "/ˈhedfəʊn/",
+          "pos": "n.",
+          "zh": "耳机",
+          "note": "常用复数 headphones",
+          "forms": [
+            "headphones"
+          ]
+        },
+        {
+          "word": "play",
+          "phonetic": "/pleɪ/",
+          "pos": "v.",
+          "zh": "播放；演奏",
+          "note": "play ambient noise 播放环境音",
+          "forms": [
+            "playing"
+          ]
+        },
+        {
+          "word": "steady",
+          "phonetic": "/ˈstedi/",
+          "pos": "adj.",
+          "zh": "稳定的；持续的"
+        },
+        {
+          "word": "low",
+          "phonetic": "/ləʊ/",
+          "pos": "adj.",
+          "zh": "低的；低音量的",
+          "note": "low-level 低强度的"
+        },
+        {
+          "word": "level",
+          "phonetic": "/ˈlevl/",
+          "pos": "n.",
+          "zh": "水平；级别；音量"
+        },
+        {
+          "word": "noise",
+          "phonetic": "/nɔɪz/",
+          "pos": "n.",
+          "zh": "噪音；声响"
+        },
+        {
+          "word": "mask",
+          "phonetic": "/mɑːsk/",
+          "pos": "v.",
+          "zh": "掩盖；遮蔽"
+        },
+        {
+          "word": "sudden",
+          "phonetic": "/ˈsʌdn/",
+          "pos": "adj.",
+          "zh": "突然的；忽然的"
+        },
+        {
+          "word": "spike",
+          "phonetic": "/spaɪk/",
+          "pos": "n.",
+          "zh": "尖峰；骤增",
+          "note": "spikes of noise 噪音的尖峰",
+          "forms": [
+            "spikes"
+          ]
+        },
+        {
+          "word": "more",
+          "phonetic": "/mɔː(r)/",
+          "pos": "adv.",
+          "zh": "更；更加"
+        },
+        {
+          "word": "effectively",
+          "phonetic": "/ɪˈfektɪvli/",
+          "pos": "adv.",
+          "zh": "有效地；实际上",
+          "note": "more effectively 更有效地"
+        },
+        {
+          "word": "silence",
+          "phonetic": "/ˈsaɪləns/",
+          "pos": "n.",
+          "zh": "安静；无声"
+        },
+        {
+          "word": "make",
+          "phonetic": "/meɪk/",
+          "pos": "v.",
+          "zh": "使……变得；制作",
+          "note": "make sth conspicuous 使某物显眼",
+          "forms": [
+            "makes"
+          ]
+        },
+        {
+          "word": "disturbance",
+          "phonetic": "/dɪˈstɜːbəns/",
+          "pos": "n.",
+          "zh": "干扰；打扰"
+        },
+        {
+          "word": "most",
+          "phonetic": "/məʊst/",
+          "pos": "adv.",
+          "zh": "最；非常",
+          "note": "most importantly 最重要的是"
+        },
+        {
+          "word": "importantly",
+          "phonetic": "/ɪmˈpɔːtntli/",
+          "pos": "adv.",
+          "zh": "重要地",
+          "note": "most importantly 最重要的是"
+        },
+        {
+          "word": "institution",
+          "phonetic": "/ˌɪnstɪˈtjuːʃn/",
+          "pos": "n.",
+          "zh": "机构；制度",
+          "forms": [
+            "institutions"
+          ]
+        },
+        {
+          "word": "stop",
+          "phonetic": "/stɒp/",
+          "pos": "v.",
+          "zh": "停止；不再",
+          "note": "stop doing sth 停止做某事"
+        },
+        {
+          "word": "treat",
+          "phonetic": "/triːt/",
+          "pos": "v.",
+          "zh": "对待；把……视为",
+          "note": "treat A as B 把 A 当作 B",
+          "forms": [
+            "treats",
+            "treating"
+          ]
+        },
+        {
+          "word": "quiet",
+          "phonetic": "/ˈkwaɪət/",
+          "pos": "n.",
+          "zh": "安静；宁静"
+        },
+        {
+          "word": "luxury",
+          "phonetic": "/ˈlʌkʃəri/",
+          "pos": "n.",
+          "zh": "奢侈品；奢侈"
+        },
+        {
+          "word": "start",
+          "phonetic": "/stɑːt/",
+          "pos": "v.",
+          "zh": "开始；着手"
+        },
+        {
+          "word": "design",
+          "phonetic": "/dɪˈzaɪn/",
+          "pos": "v.",
+          "zh": "设计；规划",
+          "forms": [
+            "designed"
+          ]
+        },
+        {
+          "word": "fund",
+          "phonetic": "/fʌnd/",
+          "pos": "v.",
+          "zh": "拨款；资助",
+          "forms": [
+            "funded"
+          ]
+        },
+        {
+          "word": "maintain",
+          "phonetic": "/meɪnˈteɪn/",
+          "pos": "v.",
+          "zh": "维护；保养；维持",
+          "forms": [
+            "maintained"
+          ]
+        },
+        {
+          "word": "lighting",
+          "phonetic": "/ˈlaɪtɪŋ/",
+          "pos": "n.",
+          "zh": "照明；灯光"
+        },
+        {
+          "word": "heating",
+          "phonetic": "/ˈhiːtɪŋ/",
+          "pos": "n.",
+          "zh": "供暖；暖气"
+        }
+      ]
+    }
+  ]
+}

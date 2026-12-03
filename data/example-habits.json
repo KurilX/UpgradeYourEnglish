@@ -1,0 +1,1551 @@
+{
+  "schema": "cet6-reader/article@1",
+  "id": "architecture-of-everyday-habits",
+  "title": "The Architecture of Everyday Habits",
+  "subtitle": "Why willpower is the least reliable tool in your kit",
+  "source": "Original practice passage",
+  "level": "CET-6",
+  "tags": [
+    "psychology",
+    "habits",
+    "reading"
+  ],
+  "paragraphs": [
+    {
+      "en": "Every January, millions of people resolve to read more, exercise regularly, or finally learn a language. By March, most of those resolutions have quietly collapsed. The usual explanation is a lack of discipline, but that verdict is both unkind and inaccurate. What fails is rarely the person; it is the plan. Habits are not moral achievements but architectural ones, built from cues, routines, and rewards that fit the shape of an ordinary day.",
+      "zh": "每年一月，数以百万计的人下定决心要多读书、规律锻炼，或者终于学会一门语言。到了三月，这些决心大多已经悄无声息地瓦解了。人们通常把这解释为缺乏自律，但这个判断既苛刻又不准确。失败的很少是人本身，而是计划。习惯不是道德上的成就，而是结构上的成就——由线索、惯常行为和奖赏搭建而成，并且贴合普通一天的形状。",
+      "words": [
+        {
+          "word": "resolve",
+          "phonetic": "/rɪˈzɒlv/",
+          "pos": "v.",
+          "zh": "决心；决定",
+          "note": "resolve to do sth 下定决心做某事"
+        },
+        {
+          "word": "collapse",
+          "phonetic": "/kəˈlæps/",
+          "pos": "v.",
+          "zh": "崩溃；瓦解；倒塌",
+          "note": "talks collapse 谈判破裂",
+          "forms": [
+            "collapsed"
+          ]
+        },
+        {
+          "word": "discipline",
+          "phonetic": "/ˈdɪsɪplɪn/",
+          "pos": "n.",
+          "zh": "自律；纪律；学科",
+          "note": "lack of discipline 缺乏自律"
+        },
+        {
+          "word": "verdict",
+          "phonetic": "/ˈvɜːdɪkt/",
+          "pos": "n.",
+          "zh": "判断；结论；（陪审团的）裁决",
+          "note": "reach a verdict 作出裁决"
+        },
+        {
+          "word": "inaccurate",
+          "phonetic": "/ɪnˈækjərət/",
+          "pos": "adj.",
+          "zh": "不准确的；有偏差的",
+          "note": "an inaccurate description 不准确的描述"
+        },
+        {
+          "word": "achievement",
+          "phonetic": "/əˈtʃiːvmənt/",
+          "pos": "n.",
+          "zh": "成就；成绩；达成",
+          "note": "a sense of achievement 成就感",
+          "forms": [
+            "achievements"
+          ]
+        },
+        {
+          "word": "architectural",
+          "phonetic": "/ˌɑːkɪˈtektʃərəl/",
+          "pos": "adj.",
+          "zh": "结构上的；建筑学的",
+          "note": "此处引申为“结构层面的”"
+        },
+        {
+          "word": "january",
+          "phonetic": "/ˈdʒænjuəri/",
+          "pos": "n.",
+          "zh": "一月",
+          "note": "首字母大写，指一月"
+        },
+        {
+          "word": "million",
+          "phonetic": "/ˈmɪljən/",
+          "pos": "n.",
+          "zh": "百万；数以百万计",
+          "note": "millions of people 数以百万计的人",
+          "forms": [
+            "millions"
+          ]
+        },
+        {
+          "word": "people",
+          "phonetic": "/ˈpiːpl/",
+          "pos": "n.",
+          "zh": "人们；人民"
+        },
+        {
+          "word": "read",
+          "phonetic": "/riːd/",
+          "pos": "v.",
+          "zh": "阅读；读"
+        },
+        {
+          "word": "exercise",
+          "phonetic": "/ˈeksəsaɪz/",
+          "pos": "v.",
+          "zh": "锻炼；运动",
+          "note": "exercise regularly 规律锻炼"
+        },
+        {
+          "word": "regularly",
+          "phonetic": "/ˈreɡjələli/",
+          "pos": "adv.",
+          "zh": "规律地；定期地"
+        },
+        {
+          "word": "finally",
+          "phonetic": "/ˈfaɪnəli/",
+          "pos": "adv.",
+          "zh": "最终；终于"
+        },
+        {
+          "word": "learn",
+          "phonetic": "/lɜːn/",
+          "pos": "v.",
+          "zh": "学习；学会"
+        },
+        {
+          "word": "language",
+          "phonetic": "/ˈlæŋɡwɪdʒ/",
+          "pos": "n.",
+          "zh": "语言"
+        },
+        {
+          "word": "march",
+          "phonetic": "/mɑːtʃ/",
+          "pos": "n.",
+          "zh": "三月",
+          "note": "首字母大写，指三月"
+        },
+        {
+          "word": "resolution",
+          "phonetic": "/ˌrezəˈluːʃn/",
+          "pos": "n.",
+          "zh": "决心；决议",
+          "note": "New Year's resolution 新年决心",
+          "forms": [
+            "resolutions"
+          ]
+        },
+        {
+          "word": "quietly",
+          "phonetic": "/ˈkwaɪətli/",
+          "pos": "adv.",
+          "zh": "安静地；悄无声息地"
+        },
+        {
+          "word": "usual",
+          "phonetic": "/ˈjuːʒuəl/",
+          "pos": "adj.",
+          "zh": "通常的；惯常的"
+        },
+        {
+          "word": "explanation",
+          "phonetic": "/ˌekspləˈneɪʃn/",
+          "pos": "n.",
+          "zh": "解释；说明"
+        },
+        {
+          "word": "lack",
+          "phonetic": "/læk/",
+          "pos": "n.",
+          "zh": "缺乏；不足",
+          "note": "a lack of discipline 缺乏自律"
+        },
+        {
+          "word": "unkind",
+          "phonetic": "/ʌnˈkaɪnd/",
+          "pos": "adj.",
+          "zh": "不友善的；苛刻的"
+        },
+        {
+          "word": "fail",
+          "phonetic": "/feɪl/",
+          "pos": "v.",
+          "zh": "失败；未能做到",
+          "forms": [
+            "fails"
+          ]
+        },
+        {
+          "word": "rarely",
+          "phonetic": "/ˈreəli/",
+          "pos": "adv.",
+          "zh": "很少；难得"
+        },
+        {
+          "word": "person",
+          "phonetic": "/ˈpɜːsn/",
+          "pos": "n.",
+          "zh": "人；个人"
+        },
+        {
+          "word": "plan",
+          "phonetic": "/plæn/",
+          "pos": "n.",
+          "zh": "计划；方案"
+        },
+        {
+          "word": "habit",
+          "phonetic": "/ˈhæbɪt/",
+          "pos": "n.",
+          "zh": "习惯",
+          "forms": [
+            "habits"
+          ]
+        },
+        {
+          "word": "moral",
+          "phonetic": "/ˈmɒrəl/",
+          "pos": "adj.",
+          "zh": "道德的；道义上的",
+          "note": "moral achievement 道德上的成就"
+        },
+        {
+          "word": "build",
+          "phonetic": "/bɪld/",
+          "pos": "v.",
+          "zh": "建立；搭建；建造",
+          "forms": [
+            "built"
+          ]
+        },
+        {
+          "word": "cue",
+          "phonetic": "/kjuː/",
+          "pos": "n.",
+          "zh": "提示；线索",
+          "forms": [
+            "cues"
+          ]
+        },
+        {
+          "word": "routine",
+          "phonetic": "/ruːˈtiːn/",
+          "pos": "n.",
+          "zh": "惯常行为；惯例",
+          "forms": [
+            "routines"
+          ]
+        },
+        {
+          "word": "reward",
+          "phonetic": "/rɪˈwɔːd/",
+          "pos": "n.",
+          "zh": "奖赏；回报",
+          "forms": [
+            "rewards"
+          ]
+        },
+        {
+          "word": "fit",
+          "phonetic": "/fɪt/",
+          "pos": "v.",
+          "zh": "适合；贴合"
+        },
+        {
+          "word": "shape",
+          "phonetic": "/ʃeɪp/",
+          "pos": "n.",
+          "zh": "形状；形态"
+        },
+        {
+          "word": "ordinary",
+          "phonetic": "/ˈɔːdnri/",
+          "pos": "adj.",
+          "zh": "普通的；平常的"
+        },
+        {
+          "word": "day",
+          "phonetic": "/deɪ/",
+          "pos": "n.",
+          "zh": "一天；日子"
+        },
+        {
+          "word": "every",
+          "phonetic": "/ˈevri/",
+          "pos": "adj.",
+          "zh": "每一个；每隔",
+          "note": "every January 每年一月"
+        },
+        {
+          "word": "more",
+          "phonetic": "/mɔː(r)/",
+          "pos": "adv.",
+          "zh": "更；更多",
+          "note": "read more 多读一些"
+        },
+        {
+          "word": "most",
+          "phonetic": "/məʊst/",
+          "pos": "adj.",
+          "zh": "大多数的；大部分的",
+          "note": "most of those 其中大多数"
+        },
+        {
+          "word": "both",
+          "phonetic": "/bəʊθ/",
+          "pos": "adj.",
+          "zh": "两者都；两个都",
+          "note": "both unkind and inaccurate 既苛刻又不准确"
+        }
+      ]
+    },
+    {
+      "en": "Behavioral scientists describe a habit as a loop. A cue—a time, a place, a feeling, or a preceding action—triggers a routine, and the routine delivers some reward that the brain learns to anticipate. Once the loop is established, the behavior requires remarkably little conscious effort. This is why habits feel automatic: the decision has been delegated to the environment. It also explains why simply deciding to change is so ineffective. A decision is a momentary event; a habit is a structure that survives long after the decision has been forgotten.",
+      "zh": "行为科学家把习惯描述成一个回路。一个线索——一个时间、一个地点、一种感受，或者一个先前的动作——触发一个惯常行为，而这个行为带来某种奖赏，大脑学会去期待它。回路一旦建立，这个行为只需要极少的意识努力。这就是为什么习惯感觉是自动的：决定已经被移交给了环境。这也解释了为什么仅仅下决心改变如此无效。决定是一个瞬间事件；习惯是一种结构，在决定被遗忘很久之后仍然存续。",
+      "words": [
+        {
+          "word": "behavioral",
+          "phonetic": "/bɪˈheɪvjərəl/",
+          "pos": "adj.",
+          "zh": "行为的；行为学的"
+        },
+        {
+          "word": "loop",
+          "phonetic": "/luːp/",
+          "pos": "n.",
+          "zh": "回路；循环",
+          "note": "a feedback loop 反馈回路"
+        },
+        {
+          "word": "cue",
+          "phonetic": "/kjuː/",
+          "pos": "n.",
+          "zh": "提示；线索；暗示",
+          "note": "a visual cue 视觉提示",
+          "forms": [
+            "cues"
+          ]
+        },
+        {
+          "word": "trigger",
+          "phonetic": "/ˈtrɪɡə(r)/",
+          "pos": "v.",
+          "zh": "触发；引发",
+          "note": "trigger a reaction 引发反应",
+          "forms": [
+            "triggers"
+          ]
+        },
+        {
+          "word": "routine",
+          "phonetic": "/ruːˈtiːn/",
+          "pos": "n.",
+          "zh": "惯常行为；惯例；日常生活",
+          "note": "a morning routine 早晨的固定流程",
+          "forms": [
+            "routines"
+          ]
+        },
+        {
+          "word": "reward",
+          "phonetic": "/rɪˈwɔːd/",
+          "pos": "n.",
+          "zh": "奖赏；回报；报酬",
+          "forms": [
+            "rewards"
+          ]
+        },
+        {
+          "word": "anticipate",
+          "phonetic": "/ænˈtɪsɪpeɪt/",
+          "pos": "v.",
+          "zh": "预期；预料；期待",
+          "note": "anticipate problems 预见问题"
+        },
+        {
+          "word": "conscious",
+          "phonetic": "/ˈkɒnʃəs/",
+          "pos": "adj.",
+          "zh": "有意识的；察觉到的",
+          "note": "conscious effort 有意识的努力"
+        },
+        {
+          "word": "delegate",
+          "phonetic": "/ˈdelɪɡeɪt/",
+          "pos": "v.",
+          "zh": "委托；移交（权力、任务）",
+          "note": "delegate authority 授权",
+          "forms": [
+            "delegated"
+          ]
+        },
+        {
+          "word": "momentary",
+          "phonetic": "/ˈməʊməntri/",
+          "pos": "adj.",
+          "zh": "瞬间的；短暂的"
+        },
+        {
+          "word": "survive",
+          "phonetic": "/səˈvaɪv/",
+          "pos": "v.",
+          "zh": "存活；存续；比……活得久",
+          "forms": [
+            "survives"
+          ]
+        },
+        {
+          "word": "scientist",
+          "phonetic": "/ˈsaɪəntɪst/",
+          "pos": "n.",
+          "zh": "科学家",
+          "forms": [
+            "scientists"
+          ]
+        },
+        {
+          "word": "describe",
+          "phonetic": "/dɪˈskraɪb/",
+          "pos": "v.",
+          "zh": "描述；形容"
+        },
+        {
+          "word": "habit",
+          "phonetic": "/ˈhæbɪt/",
+          "pos": "n.",
+          "zh": "习惯",
+          "forms": [
+            "habits"
+          ]
+        },
+        {
+          "word": "time",
+          "phonetic": "/taɪm/",
+          "pos": "n.",
+          "zh": "时间；时刻"
+        },
+        {
+          "word": "place",
+          "phonetic": "/pleɪs/",
+          "pos": "n.",
+          "zh": "地点；地方"
+        },
+        {
+          "word": "feeling",
+          "phonetic": "/ˈfiːlɪŋ/",
+          "pos": "n.",
+          "zh": "感受；感觉"
+        },
+        {
+          "word": "preceding",
+          "phonetic": "/prɪˈsiːdɪŋ/",
+          "pos": "adj.",
+          "zh": "先前的；在前的"
+        },
+        {
+          "word": "action",
+          "phonetic": "/ˈækʃn/",
+          "pos": "n.",
+          "zh": "行动；动作"
+        },
+        {
+          "word": "deliver",
+          "phonetic": "/dɪˈlɪvə(r)/",
+          "pos": "v.",
+          "zh": "传递；给予；递送",
+          "forms": [
+            "delivers"
+          ]
+        },
+        {
+          "word": "brain",
+          "phonetic": "/breɪn/",
+          "pos": "n.",
+          "zh": "大脑"
+        },
+        {
+          "word": "learn",
+          "phonetic": "/lɜːn/",
+          "pos": "v.",
+          "zh": "学习；学会；习得",
+          "forms": [
+            "learns"
+          ]
+        },
+        {
+          "word": "establish",
+          "phonetic": "/ɪˈstæblɪʃ/",
+          "pos": "v.",
+          "zh": "建立；确立",
+          "forms": [
+            "established"
+          ]
+        },
+        {
+          "word": "behavior",
+          "phonetic": "/bɪˈheɪvjə(r)/",
+          "pos": "n.",
+          "zh": "行为；举止"
+        },
+        {
+          "word": "require",
+          "phonetic": "/rɪˈkwaɪə(r)/",
+          "pos": "v.",
+          "zh": "需要；要求",
+          "forms": [
+            "requires"
+          ]
+        },
+        {
+          "word": "remarkably",
+          "phonetic": "/rɪˈmɑːkəbli/",
+          "pos": "adv.",
+          "zh": "显著地；非常；引人注目地"
+        },
+        {
+          "word": "little",
+          "phonetic": "/ˈlɪtl/",
+          "pos": "adj.",
+          "zh": "很少的；少量的"
+        },
+        {
+          "word": "effort",
+          "phonetic": "/ˈefət/",
+          "pos": "n.",
+          "zh": "努力；气力"
+        },
+        {
+          "word": "feel",
+          "phonetic": "/fiːl/",
+          "pos": "v.",
+          "zh": "感觉；觉得"
+        },
+        {
+          "word": "automatic",
+          "phonetic": "/ˌɔːtəˈmætɪk/",
+          "pos": "adj.",
+          "zh": "自动的；无意识的"
+        },
+        {
+          "word": "decision",
+          "phonetic": "/dɪˈsɪʒn/",
+          "pos": "n.",
+          "zh": "决定；决策"
+        },
+        {
+          "word": "environment",
+          "phonetic": "/ɪnˈvaɪrənmənt/",
+          "pos": "n.",
+          "zh": "环境；周围状况"
+        },
+        {
+          "word": "explain",
+          "phonetic": "/ɪkˈspleɪn/",
+          "pos": "v.",
+          "zh": "解释；说明",
+          "forms": [
+            "explains"
+          ]
+        },
+        {
+          "word": "simply",
+          "phonetic": "/ˈsɪmpli/",
+          "pos": "adv.",
+          "zh": "仅仅；只不过；简单地"
+        },
+        {
+          "word": "decide",
+          "phonetic": "/dɪˈsaɪd/",
+          "pos": "v.",
+          "zh": "决定；下决心",
+          "forms": [
+            "deciding"
+          ]
+        },
+        {
+          "word": "change",
+          "phonetic": "/tʃeɪndʒ/",
+          "pos": "v.",
+          "zh": "改变；变化"
+        },
+        {
+          "word": "ineffective",
+          "phonetic": "/ˌɪnɪˈfektɪv/",
+          "pos": "adj.",
+          "zh": "无效的；不起作用的"
+        },
+        {
+          "word": "event",
+          "phonetic": "/ɪˈvent/",
+          "pos": "n.",
+          "zh": "事件；事情"
+        },
+        {
+          "word": "structure",
+          "phonetic": "/ˈstrʌktʃə(r)/",
+          "pos": "n.",
+          "zh": "结构；构造"
+        },
+        {
+          "word": "long",
+          "phonetic": "/lɒŋ/",
+          "pos": "adv.",
+          "zh": "长久地；很久地",
+          "note": "long after 在……很久之后"
+        },
+        {
+          "word": "forget",
+          "phonetic": "/fəˈɡet/",
+          "pos": "v.",
+          "zh": "忘记；遗忘",
+          "forms": [
+            "forgotten"
+          ]
+        },
+        {
+          "word": "why",
+          "phonetic": "/waɪ/",
+          "pos": "adv.",
+          "zh": "为什么；……的原因"
+        },
+        {
+          "word": "also",
+          "phonetic": "/ˈɔːlsəʊ/",
+          "pos": "adv.",
+          "zh": "也；还；此外",
+          "note": "It also explains why... 这也解释了为什么……"
+        },
+        {
+          "word": "some",
+          "phonetic": "/sʌm/",
+          "pos": "adj.",
+          "zh": "某种；一些",
+          "note": "some reward 某种奖赏"
+        }
+      ]
+    },
+    {
+      "en": "The practical implication is that we should stop negotiating with ourselves and start editing our surroundings. If you want to read more, leave the book on the pillow and the phone in another room. If you want to snack less, stop buying snacks. Researchers call this adding friction: every additional step between you and an unwanted behavior makes it less likely. The same principle works in reverse for behaviors you want to encourage. Make the desirable action the path of least resistance, and it will begin to happen without drama.",
+      "zh": "实际的启示是：我们应该停止和自己讨价还价，转而改造周围的环境。如果你想多读书，就把书放在枕头上，把手机放到另一个房间。如果你想少吃零食，就别再买零食。研究者把这叫作增加阻力：你和不想做的行为之间每多一道步骤，它发生的可能性就低一分。同样的原理反过来也适用于你想鼓励的行为。让可取的行动成为阻力最小的路径，它就会不声不响地开始发生。",
+      "words": [
+        {
+          "word": "implication",
+          "phonetic": "/ˌɪmplɪˈkeɪʃn/",
+          "pos": "n.",
+          "zh": "含义；启示；牵连",
+          "note": "the practical implications 实际影响"
+        },
+        {
+          "word": "negotiate",
+          "phonetic": "/nɪˈɡəʊʃieɪt/",
+          "pos": "v.",
+          "zh": "谈判；协商；越过（障碍）",
+          "note": "negotiate with oneself 和自己讨价还价",
+          "forms": [
+            "negotiating"
+          ]
+        },
+        {
+          "word": "surroundings",
+          "phonetic": "/səˈraʊndɪŋz/",
+          "pos": "n.",
+          "zh": "周围环境；环境"
+        },
+        {
+          "word": "friction",
+          "phonetic": "/ˈfrɪkʃn/",
+          "pos": "n.",
+          "zh": "摩擦；阻力",
+          "note": "add friction 增加阻力"
+        },
+        {
+          "word": "additional",
+          "phonetic": "/əˈdɪʃənl/",
+          "pos": "adj.",
+          "zh": "额外的；附加的"
+        },
+        {
+          "word": "resistance",
+          "phonetic": "/rɪˈzɪstəns/",
+          "pos": "n.",
+          "zh": "阻力；抵抗",
+          "note": "the path of least resistance 阻力最小的路径"
+        },
+        {
+          "word": "desirable",
+          "phonetic": "/dɪˈzaɪərəbl/",
+          "pos": "adj.",
+          "zh": "可取的；值得向往的"
+        },
+        {
+          "word": "drama",
+          "phonetic": "/ˈdrɑːmə/",
+          "pos": "n.",
+          "zh": "戏剧性；戏剧",
+          "note": "without drama 不声不响地"
+        },
+        {
+          "word": "practical",
+          "phonetic": "/ˈpræktɪkl/",
+          "pos": "adj.",
+          "zh": "实际的；实用的"
+        },
+        {
+          "word": "stop",
+          "phonetic": "/stɒp/",
+          "pos": "v.",
+          "zh": "停止；不再做"
+        },
+        {
+          "word": "start",
+          "phonetic": "/stɑːt/",
+          "pos": "v.",
+          "zh": "开始；着手"
+        },
+        {
+          "word": "edit",
+          "phonetic": "/ˈedɪt/",
+          "pos": "v.",
+          "zh": "编辑；修改；改造",
+          "note": "此处引申为“改造（环境）”",
+          "forms": [
+            "editing"
+          ]
+        },
+        {
+          "word": "want",
+          "phonetic": "/wɒnt/",
+          "pos": "v.",
+          "zh": "想要；希望"
+        },
+        {
+          "word": "read",
+          "phonetic": "/riːd/",
+          "pos": "v.",
+          "zh": "阅读；读"
+        },
+        {
+          "word": "leave",
+          "phonetic": "/liːv/",
+          "pos": "v.",
+          "zh": "留下；放置；离开"
+        },
+        {
+          "word": "book",
+          "phonetic": "/bʊk/",
+          "pos": "n.",
+          "zh": "书；书籍"
+        },
+        {
+          "word": "pillow",
+          "phonetic": "/ˈpɪləʊ/",
+          "pos": "n.",
+          "zh": "枕头"
+        },
+        {
+          "word": "phone",
+          "phonetic": "/fəʊn/",
+          "pos": "n.",
+          "zh": "手机；电话"
+        },
+        {
+          "word": "room",
+          "phonetic": "/ruːm/",
+          "pos": "n.",
+          "zh": "房间；屋子"
+        },
+        {
+          "word": "snack",
+          "phonetic": "/snæk/",
+          "pos": "n.",
+          "zh": "零食；点心",
+          "note": "snack 也可作动词，指吃零食",
+          "forms": [
+            "snacks"
+          ]
+        },
+        {
+          "word": "less",
+          "phonetic": "/les/",
+          "pos": "adv.",
+          "zh": "更少地；较少地",
+          "note": "snack less 少吃零食"
+        },
+        {
+          "word": "buy",
+          "phonetic": "/baɪ/",
+          "pos": "v.",
+          "zh": "买；购买",
+          "forms": [
+            "buying"
+          ]
+        },
+        {
+          "word": "researcher",
+          "phonetic": "/rɪˈsɜːtʃə(r)/",
+          "pos": "n.",
+          "zh": "研究者；研究人员",
+          "forms": [
+            "researchers"
+          ]
+        },
+        {
+          "word": "call",
+          "phonetic": "/kɔːl/",
+          "pos": "v.",
+          "zh": "称呼；把……叫作；打电话"
+        },
+        {
+          "word": "add",
+          "phonetic": "/æd/",
+          "pos": "v.",
+          "zh": "增加；添加",
+          "forms": [
+            "adding"
+          ]
+        },
+        {
+          "word": "step",
+          "phonetic": "/step/",
+          "pos": "n.",
+          "zh": "步骤；一步"
+        },
+        {
+          "word": "unwanted",
+          "phonetic": "/ˌʌnˈwɒntɪd/",
+          "pos": "adj.",
+          "zh": "不想要的；多余的"
+        },
+        {
+          "word": "behavior",
+          "phonetic": "/bɪˈheɪvjə(r)/",
+          "pos": "n.",
+          "zh": "行为；习惯性举动",
+          "forms": [
+            "behaviors"
+          ]
+        },
+        {
+          "word": "make",
+          "phonetic": "/meɪk/",
+          "pos": "v.",
+          "zh": "使；让；制作",
+          "forms": [
+            "makes"
+          ]
+        },
+        {
+          "word": "likely",
+          "phonetic": "/ˈlaɪkli/",
+          "pos": "adj.",
+          "zh": "可能的；有倾向的"
+        },
+        {
+          "word": "principle",
+          "phonetic": "/ˈprɪnsəpl/",
+          "pos": "n.",
+          "zh": "原理；原则"
+        },
+        {
+          "word": "work",
+          "phonetic": "/wɜːk/",
+          "pos": "v.",
+          "zh": "起作用；有效；工作",
+          "forms": [
+            "works"
+          ]
+        },
+        {
+          "word": "reverse",
+          "phonetic": "/rɪˈvɜːs/",
+          "pos": "n.",
+          "zh": "相反的方向；相反情况",
+          "note": "in reverse 反过来"
+        },
+        {
+          "word": "encourage",
+          "phonetic": "/ɪnˈkʌrɪdʒ/",
+          "pos": "v.",
+          "zh": "鼓励；促进"
+        },
+        {
+          "word": "action",
+          "phonetic": "/ˈækʃn/",
+          "pos": "n.",
+          "zh": "行动；行为"
+        },
+        {
+          "word": "path",
+          "phonetic": "/pɑːθ/",
+          "pos": "n.",
+          "zh": "路径；道路"
+        },
+        {
+          "word": "least",
+          "phonetic": "/liːst/",
+          "pos": "adj.",
+          "zh": "最小的；最少的",
+          "note": "the path of least resistance 阻力最小的路径"
+        },
+        {
+          "word": "begin",
+          "phonetic": "/bɪˈɡɪn/",
+          "pos": "v.",
+          "zh": "开始；着手"
+        },
+        {
+          "word": "happen",
+          "phonetic": "/ˈhæpən/",
+          "pos": "v.",
+          "zh": "发生；出现"
+        },
+        {
+          "word": "another",
+          "phonetic": "/əˈnʌðə(r)/",
+          "pos": "adj.",
+          "zh": "另一个；另外的",
+          "note": "another room 另一个房间"
+        },
+        {
+          "word": "every",
+          "phonetic": "/ˈevri/",
+          "pos": "adj.",
+          "zh": "每一个；每隔",
+          "note": "every additional step 每多一道步骤"
+        },
+        {
+          "word": "more",
+          "phonetic": "/mɔː(r)/",
+          "pos": "adv.",
+          "zh": "更；更多",
+          "note": "read more 多读一些"
+        },
+        {
+          "word": "same",
+          "phonetic": "/seɪm/",
+          "pos": "adj.",
+          "zh": "相同的；同一的",
+          "note": "the same principle 同样的原理"
+        }
+      ]
+    },
+    {
+      "en": "Yet friction alone is not enough. A habit needs an anchor—an existing routine it can attach to. Brushing your teeth is a reliable cue because it already happens at the same time every day; a new habit of flossing or stretching can be grafted onto it. The anchor matters more than motivation, because motivation fluctuates while the morning ritual does not. People who succeed at lasting change tend to build small, almost embarrassingly modest routines and attach them to stable moments, rather than relying on a burst of enthusiasm that will be gone by Thursday.",
+      "zh": "不过，仅有阻力还不够。一个习惯需要锚点——一个可以依附的既有日常。刷牙之所以是可靠的线索，是因为它每天都在同一时间发生；而新的习惯，比如用牙线或拉伸，可以嫁接在它上面。锚点比动机更重要，因为动机起伏不定，而早晨的固定流程不会。那些能实现持久改变的人，往往建立很小、甚至小得有点不好意思的日常，把它们附着在稳定的时刻上，而不是依赖一股到周四就消失的热情。",
+      "words": [
+        {
+          "word": "anchor",
+          "phonetic": "/ˈæŋkə(r)/",
+          "pos": "n.",
+          "zh": "锚；锚点；可依靠的人或物",
+          "note": "an anchor habit 锚定习惯"
+        },
+        {
+          "word": "reliable",
+          "phonetic": "/rɪˈlaɪəbl/",
+          "pos": "adj.",
+          "zh": "可靠的；可信赖的"
+        },
+        {
+          "word": "floss",
+          "phonetic": "/flɒs/",
+          "pos": "v.",
+          "zh": "用牙线清洁（牙缝）"
+        },
+        {
+          "word": "graft",
+          "phonetic": "/ɡrɑːft/",
+          "pos": "v.",
+          "zh": "嫁接；移植；把……附着到",
+          "note": "graft A onto B 把 A 嫁接到 B 上",
+          "forms": [
+            "grafted"
+          ]
+        },
+        {
+          "word": "motivation",
+          "phonetic": "/ˌməʊtɪˈveɪʃn/",
+          "pos": "n.",
+          "zh": "动机；积极性"
+        },
+        {
+          "word": "fluctuate",
+          "phonetic": "/ˈflʌktʃueɪt/",
+          "pos": "v.",
+          "zh": "波动；起伏",
+          "note": "prices fluctuate 价格波动",
+          "forms": [
+            "fluctuates"
+          ]
+        },
+        {
+          "word": "modest",
+          "phonetic": "/ˈmɒdɪst/",
+          "pos": "adj.",
+          "zh": "不大的；适度的；谦虚的",
+          "note": "modest changes 不大的改动"
+        },
+        {
+          "word": "enthusiasm",
+          "phonetic": "/ɪnˈθjuːziæzəm/",
+          "pos": "n.",
+          "zh": "热情；热忱"
+        },
+        {
+          "word": "yet",
+          "phonetic": "/jet/",
+          "pos": "adv.",
+          "zh": "然而；不过",
+          "note": "句首 yet 表转折"
+        },
+        {
+          "word": "friction",
+          "phonetic": "/ˈfrɪkʃn/",
+          "pos": "n.",
+          "zh": "摩擦；阻力"
+        },
+        {
+          "word": "alone",
+          "phonetic": "/əˈləʊn/",
+          "pos": "adv.",
+          "zh": "仅仅；单独地",
+          "note": "friction alone 仅靠阻力"
+        },
+        {
+          "word": "enough",
+          "phonetic": "/ɪˈnʌf/",
+          "pos": "adj.",
+          "zh": "足够的；充足的"
+        },
+        {
+          "word": "habit",
+          "phonetic": "/ˈhæbɪt/",
+          "pos": "n.",
+          "zh": "习惯"
+        },
+        {
+          "word": "need",
+          "phonetic": "/niːd/",
+          "pos": "v.",
+          "zh": "需要；必须有",
+          "forms": [
+            "needs"
+          ]
+        },
+        {
+          "word": "existing",
+          "phonetic": "/ɪɡˈzɪstɪŋ/",
+          "pos": "adj.",
+          "zh": "现有的；既存的"
+        },
+        {
+          "word": "routine",
+          "phonetic": "/ruːˈtiːn/",
+          "pos": "n.",
+          "zh": "惯例；日常流程",
+          "forms": [
+            "routines"
+          ]
+        },
+        {
+          "word": "attach",
+          "phonetic": "/əˈtætʃ/",
+          "pos": "v.",
+          "zh": "附着；连接；把……固定到"
+        },
+        {
+          "word": "brush",
+          "phonetic": "/brʌʃ/",
+          "pos": "v.",
+          "zh": "刷；梳",
+          "note": "brush one's teeth 刷牙",
+          "forms": [
+            "brushing"
+          ]
+        },
+        {
+          "word": "tooth",
+          "phonetic": "/tuːθ/",
+          "pos": "n.",
+          "zh": "牙齿",
+          "forms": [
+            "teeth"
+          ]
+        },
+        {
+          "word": "cue",
+          "phonetic": "/kjuː/",
+          "pos": "n.",
+          "zh": "线索；提示",
+          "forms": [
+            "cues"
+          ]
+        },
+        {
+          "word": "already",
+          "phonetic": "/ɔːlˈredi/",
+          "pos": "adv.",
+          "zh": "已经"
+        },
+        {
+          "word": "happen",
+          "phonetic": "/ˈhæpən/",
+          "pos": "v.",
+          "zh": "发生；出现",
+          "forms": [
+            "happens"
+          ]
+        },
+        {
+          "word": "time",
+          "phonetic": "/taɪm/",
+          "pos": "n.",
+          "zh": "时间；时刻"
+        },
+        {
+          "word": "day",
+          "phonetic": "/deɪ/",
+          "pos": "n.",
+          "zh": "一天；日子"
+        },
+        {
+          "word": "new",
+          "phonetic": "/njuː/",
+          "pos": "adj.",
+          "zh": "新的"
+        },
+        {
+          "word": "stretch",
+          "phonetic": "/stretʃ/",
+          "pos": "v.",
+          "zh": "拉伸；伸展",
+          "forms": [
+            "stretching"
+          ]
+        },
+        {
+          "word": "matter",
+          "phonetic": "/ˈmætə(r)/",
+          "pos": "v.",
+          "zh": "要紧；重要",
+          "forms": [
+            "matters"
+          ]
+        },
+        {
+          "word": "morning",
+          "phonetic": "/ˈmɔːnɪŋ/",
+          "pos": "n.",
+          "zh": "早晨；上午"
+        },
+        {
+          "word": "ritual",
+          "phonetic": "/ˈrɪtʃuəl/",
+          "pos": "n.",
+          "zh": "固定流程；仪式；惯例"
+        },
+        {
+          "word": "people",
+          "phonetic": "/ˈpiːpl/",
+          "pos": "n.",
+          "zh": "人们"
+        },
+        {
+          "word": "succeed",
+          "phonetic": "/səkˈsiːd/",
+          "pos": "v.",
+          "zh": "成功；做到"
+        },
+        {
+          "word": "lasting",
+          "phonetic": "/ˈlɑːstɪŋ/",
+          "pos": "adj.",
+          "zh": "持久的；长久的"
+        },
+        {
+          "word": "change",
+          "phonetic": "/tʃeɪndʒ/",
+          "pos": "n.",
+          "zh": "改变；变化"
+        },
+        {
+          "word": "tend",
+          "phonetic": "/tend/",
+          "pos": "v.",
+          "zh": "倾向于；往往会"
+        },
+        {
+          "word": "build",
+          "phonetic": "/bɪld/",
+          "pos": "v.",
+          "zh": "建立；构建"
+        },
+        {
+          "word": "small",
+          "phonetic": "/smɔːl/",
+          "pos": "adj.",
+          "zh": "小的；微小的"
+        },
+        {
+          "word": "almost",
+          "phonetic": "/ˈɔːlməʊst/",
+          "pos": "adv.",
+          "zh": "几乎；差不多"
+        },
+        {
+          "word": "embarrassingly",
+          "phonetic": "/ɪmˈbærəsɪŋli/",
+          "pos": "adv.",
+          "zh": "令人尴尬地；不好意思地"
+        },
+        {
+          "word": "stable",
+          "phonetic": "/ˈsteɪbl/",
+          "pos": "adj.",
+          "zh": "稳定的；稳固的"
+        },
+        {
+          "word": "moment",
+          "phonetic": "/ˈməʊmənt/",
+          "pos": "n.",
+          "zh": "时刻；瞬间",
+          "forms": [
+            "moments"
+          ]
+        },
+        {
+          "word": "rather",
+          "phonetic": "/ˈrɑːðə(r)/",
+          "pos": "adv.",
+          "zh": "而不是；相当；宁可",
+          "note": "rather than 而不是"
+        },
+        {
+          "word": "rely",
+          "phonetic": "/rɪˈlaɪ/",
+          "pos": "v.",
+          "zh": "依赖；依靠",
+          "note": "rely on sth 依赖某物",
+          "forms": [
+            "relying"
+          ]
+        },
+        {
+          "word": "burst",
+          "phonetic": "/bɜːst/",
+          "pos": "n.",
+          "zh": "一阵；突发",
+          "note": "a burst of enthusiasm 一股热情"
+        },
+        {
+          "word": "go",
+          "phonetic": "/ɡəʊ/",
+          "pos": "v.",
+          "zh": "去；变得；（be gone）消失",
+          "forms": [
+            "gone"
+          ]
+        },
+        {
+          "word": "thursday",
+          "phonetic": "/ˈθɜːzdeɪ/",
+          "pos": "n.",
+          "zh": "星期四",
+          "note": "首字母大写，指星期四"
+        },
+        {
+          "word": "every",
+          "phonetic": "/ˈevri/",
+          "pos": "adj.",
+          "zh": "每一个；每隔",
+          "note": "every day 每一天"
+        },
+        {
+          "word": "more",
+          "phonetic": "/mɔː(r)/",
+          "pos": "adv.",
+          "zh": "更；更多；超过",
+          "note": "more than motivation 比动机更重要"
+        },
+        {
+          "word": "same",
+          "phonetic": "/seɪm/",
+          "pos": "adj.",
+          "zh": "相同的；同一的",
+          "note": "at the same time 在同一时间"
+        }
+      ]
+    },
+    {
+      "en": "None of this guarantees perfection, and it is important to expect relapse. Missing a day is not evidence that the system has failed; it is information about where the system is weak. The useful question is not “Why am I so undisciplined?” but “What made this hard, and what could I change in the environment?” Over months, modest adjustments compound into something that looks, from the outside, like extraordinary discipline. It is not. It is simply a life designed so that the right action requires less courage than the wrong one.",
+      "zh": "这一切并不能保证完美，而且预料到反复很重要。漏掉一天并不能证明系统失败，它是关于系统薄弱环节的信息。有用的问题不是“我为什么这么不自律”，而是“是什么让这件事变难了，我能在环境里改什么”。几个月下来，微小的调整会累积成某种从外面看像是非凡自律的东西。其实并不是。它只是一个被设计成“正确的事比错误的事需要更少勇气”的生活。",
+      "words": [
+        {
+          "word": "guarantee",
+          "phonetic": "/ˌɡærənˈtiː/",
+          "pos": "v.",
+          "zh": "保证；担保；确保",
+          "forms": [
+            "guarantees"
+          ]
+        },
+        {
+          "word": "relapse",
+          "phonetic": "/rɪˈlæps/",
+          "pos": "n.",
+          "zh": "复发；反复；（旧习惯的）故态复萌",
+          "note": "a relapse into old habits 旧习惯复发"
+        },
+        {
+          "word": "evidence",
+          "phonetic": "/ˈevɪdəns/",
+          "pos": "n.",
+          "zh": "证据；迹象",
+          "note": "evidence of progress 进步的迹象"
+        },
+        {
+          "word": "undisciplined",
+          "phonetic": "/ˌʌnˈdɪsɪplɪnd/",
+          "pos": "adj.",
+          "zh": "缺乏自律的；不守纪律的"
+        },
+        {
+          "word": "adjustment",
+          "phonetic": "/əˈdʒʌstmənt/",
+          "pos": "n.",
+          "zh": "调整；调节",
+          "forms": [
+            "adjustments"
+          ]
+        },
+        {
+          "word": "compound",
+          "phonetic": "/kəmˈpaʊnd/",
+          "pos": "v.",
+          "zh": "累积；使加重；使复合",
+          "note": "compound over time 随时间累积"
+        },
+        {
+          "word": "extraordinary",
+          "phonetic": "/ɪkˈstrɔːdnri/",
+          "pos": "adj.",
+          "zh": "非凡的；特别的；异常的"
+        },
+        {
+          "word": "courage",
+          "phonetic": "/ˈkʌrɪdʒ/",
+          "pos": "n.",
+          "zh": "勇气；胆量"
+        },
+        {
+          "word": "perfection",
+          "phonetic": "/pəˈfekʃn/",
+          "pos": "n.",
+          "zh": "完美；尽善尽美"
+        },
+        {
+          "word": "important",
+          "phonetic": "/ɪmˈpɔːtnt/",
+          "pos": "adj.",
+          "zh": "重要的；要紧的"
+        },
+        {
+          "word": "expect",
+          "phonetic": "/ɪkˈspekt/",
+          "pos": "v.",
+          "zh": "预料；期待"
+        },
+        {
+          "word": "miss",
+          "phonetic": "/mɪs/",
+          "pos": "v.",
+          "zh": "错过；漏掉",
+          "forms": [
+            "missing"
+          ]
+        },
+        {
+          "word": "day",
+          "phonetic": "/deɪ/",
+          "pos": "n.",
+          "zh": "一天；日子"
+        },
+        {
+          "word": "system",
+          "phonetic": "/ˈsɪstəm/",
+          "pos": "n.",
+          "zh": "系统；体系"
+        },
+        {
+          "word": "fail",
+          "phonetic": "/feɪl/",
+          "pos": "v.",
+          "zh": "失败；失灵",
+          "forms": [
+            "failed"
+          ]
+        },
+        {
+          "word": "information",
+          "phonetic": "/ˌɪnfəˈmeɪʃn/",
+          "pos": "n.",
+          "zh": "信息；情报"
+        },
+        {
+          "word": "weak",
+          "phonetic": "/wiːk/",
+          "pos": "adj.",
+          "zh": "薄弱的；虚弱的"
+        },
+        {
+          "word": "useful",
+          "phonetic": "/ˈjuːsfl/",
+          "pos": "adj.",
+          "zh": "有用的；有益的"
+        },
+        {
+          "word": "question",
+          "phonetic": "/ˈkwestʃən/",
+          "pos": "n.",
+          "zh": "问题；疑问"
+        },
+        {
+          "word": "make",
+          "phonetic": "/meɪk/",
+          "pos": "v.",
+          "zh": "使；让；做",
+          "forms": [
+            "made"
+          ]
+        },
+        {
+          "word": "hard",
+          "phonetic": "/hɑːd/",
+          "pos": "adj.",
+          "zh": "困难的；艰难的"
+        },
+        {
+          "word": "change",
+          "phonetic": "/tʃeɪndʒ/",
+          "pos": "v.",
+          "zh": "改变；更改"
+        },
+        {
+          "word": "environment",
+          "phonetic": "/ɪnˈvaɪrənmənt/",
+          "pos": "n.",
+          "zh": "环境"
+        },
+        {
+          "word": "month",
+          "phonetic": "/mʌnθ/",
+          "pos": "n.",
+          "zh": "月；月份",
+          "forms": [
+            "months"
+          ]
+        },
+        {
+          "word": "look",
+          "phonetic": "/lʊk/",
+          "pos": "v.",
+          "zh": "看起来；显得；看",
+          "forms": [
+            "looks"
+          ]
+        },
+        {
+          "word": "discipline",
+          "phonetic": "/ˈdɪsɪplɪn/",
+          "pos": "n.",
+          "zh": "自律；纪律"
+        },
+        {
+          "word": "simply",
+          "phonetic": "/ˈsɪmpli/",
+          "pos": "adv.",
+          "zh": "仅仅；只不过；简单地"
+        },
+        {
+          "word": "modest",
+          "phonetic": "/ˈmɒdɪst/",
+          "pos": "adj.",
+          "zh": "不大的；适度的；谦虚的",
+          "note": "modest adjustments 微小的调整"
+        },
+        {
+          "word": "where",
+          "phonetic": "/weə(r)/",
+          "pos": "adv.",
+          "zh": "在哪里；……的地方"
+        },
+        {
+          "word": "why",
+          "phonetic": "/waɪ/",
+          "pos": "adv.",
+          "zh": "为什么；……的原因"
+        },
+        {
+          "word": "life",
+          "phonetic": "/laɪf/",
+          "pos": "n.",
+          "zh": "生活；人生"
+        },
+        {
+          "word": "design",
+          "phonetic": "/dɪˈzaɪn/",
+          "pos": "v.",
+          "zh": "设计；规划",
+          "forms": [
+            "designed"
+          ]
+        },
+        {
+          "word": "right",
+          "phonetic": "/raɪt/",
+          "pos": "adj.",
+          "zh": "正确的；合适的"
+        },
+        {
+          "word": "action",
+          "phonetic": "/ˈækʃn/",
+          "pos": "n.",
+          "zh": "行动；行为"
+        },
+        {
+          "word": "require",
+          "phonetic": "/rɪˈkwaɪə(r)/",
+          "pos": "v.",
+          "zh": "需要；要求",
+          "forms": [
+            "requires"
+          ]
+        },
+        {
+          "word": "less",
+          "phonetic": "/les/",
+          "pos": "adj.",
+          "zh": "更少的；较少的"
+        },
+        {
+          "word": "wrong",
+          "phonetic": "/rɒŋ/",
+          "pos": "adj.",
+          "zh": "错误的；不对的"
+        }
+      ]
+    }
+  ]
+}
