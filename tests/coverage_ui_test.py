@@ -16,6 +16,17 @@ def check(name, cond, extra=""):
         fails.append(name)
 
 
+def article_count(page):
+    return int(page.locator("#article-count").inner_text().strip())
+
+
+def switch_to(page, article_id):
+    page.click("#btn-library")
+    page.wait_for_timeout(250)
+    page.click(f'.lib-item[data-id="{article_id}"]')
+    page.wait_for_timeout(350)
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True)
     page = b.new_context(viewport={"width": 1440, "height": 1000}).new_page()
@@ -26,7 +37,7 @@ with sync_playwright() as p:
 
     # 内置示例的覆盖率应该 100%
     for idx, aid in enumerate(["architecture-of-everyday-habits", "the-quiet-cost-of-noise"]):
-        page.select_option("#article-select", aid)
+        switch_to(page, aid)
         page.wait_for_timeout(300)
         txt = page.locator("#coverage-text").inner_text()
         check(f"{aid} 覆盖 100%", "100%" in txt, txt)
@@ -43,7 +54,7 @@ with sync_playwright() as p:
     page.click("#coverage-close")
 
     # 词卡：之前缺释义的词现在有中文
-    page.select_option("#article-select", "architecture-of-everyday-habits")
+    switch_to(page, "architecture-of-everyday-habits")
     page.wait_for_timeout(300)
     w = page.locator('.w[data-word="collapsed"]').first
     w.scroll_into_view_if_needed()

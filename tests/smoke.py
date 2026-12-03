@@ -30,6 +30,17 @@ def check(name, cond, extra=""):
         failures.append(name)
 
 
+def article_count(page):
+    return int(page.locator('#article-count').inner_text().strip())
+
+
+def switch_to(page, article_id):
+    page.click('#btn-library')
+    page.wait_for_timeout(250)
+    page.click(f'.lib-item[data-id="{article_id}"]')
+    page.wait_for_timeout(350)
+
+
 def luminance(color):
     nums = [int(x) for x in color.replace("rgb(", "").replace(")", "").split(",")]
     return 0.2126 * nums[0] + 0.7152 * nums[1] + 0.0722 * nums[2]
@@ -49,7 +60,7 @@ def run():
 
         # ---------- 基础渲染 ----------
         check("file:// 打开能渲染示例", page.locator("#article-title").inner_text().startswith("The Architecture"))
-        check("内置 2 篇示例", page.locator("#article-select option").count() == 2)
+        check("内置 2 篇示例", article_count(page) == 2)
         check("默认不显示中文", page.locator(".zh").first.is_hidden())
         check("默认开启标红", "mark-on" in page.locator("body").get_attribute("class"))
         check("英文切分成可点单词", page.locator(".w").count() > 300)
@@ -194,11 +205,11 @@ def run():
         page.click("#btn-validate-paste")
         page.wait_for_timeout(300)
         check("校验模式出表格", page.locator(".cover-table").count() == 1)
-        check("校验模式不写入", page.locator("#article-select option").count() == 3, page.locator("#article-select option").count())
+        check("校验模式不写入", article_count(page) == 3, article_count(page))
         page.click("#btn-import-paste")
         page.wait_for_timeout(400)
-        check("合集合入 2 篇", page.locator("#article-select option").count() == 5,
-              page.locator("#article-select option").count())
+        check("合集合入 2 篇", article_count(page) == 5,
+              article_count(page))
         check("合集提示新增 2 篇", "新增 2 篇" in page.locator("#import-status").inner_text())
         page.click("#import-close")
         page.wait_for_timeout(120)
@@ -208,8 +219,8 @@ def run():
         page.fill("#import-text", json.dumps({"articles": [dict(batch["articles"][0], title="Batch One v2")]}, ensure_ascii=False))
         page.click("#btn-import-paste")
         page.wait_for_timeout(350)
-        check("同 id 覆盖不新增", page.locator("#article-select option").count() == 5,
-              page.locator("#article-select option").count())
+        check("同 id 覆盖不新增", article_count(page) == 5,
+              article_count(page))
         check("覆盖提示更新 1 篇", "更新 1 篇" in page.locator("#import-status").inner_text())
 
         # 坏 JSON 与缺字段都要报错，不能静默成功
@@ -253,8 +264,8 @@ def run():
         check("文件导入成功", page.locator("#article-title").inner_text() == "From File Import")
         page.click("#import-close")
         page.wait_for_timeout(120)
-        check("文章数变 6", page.locator("#article-select option").count() == 6,
-              page.locator("#article-select option").count())
+        check("文章数变 6", article_count(page) == 6,
+              article_count(page))
 
         # ---------- 导出备份 → 干净环境恢复 ----------
         with page.expect_download(timeout=8000) as dl:
@@ -288,14 +299,14 @@ def run():
         )
         p2.click("#btn-import-paste")
         p2.wait_for_timeout(500)
-        check("备份恢复文章", p2.locator("#article-select option").count() == 6,
-              p2.locator("#article-select option").count())
+        check("备份恢复文章", article_count(p2) == 6,
+              article_count(p2))
         check("备份恢复查词计数", p2.locator("#book-count").inner_text() == str(len(backup["lookups"])),
               p2.locator("#book-count").inner_text())
         p2.click("#import-close")
         p2.reload()
         p2.wait_for_load_state("networkidle")
-        check("恢复后可持久", p2.locator("#article-select option").count() == 6)
+        check("恢复后可持久", article_count(p2) == 6)
 
         # ---------- 移动端 ----------
         mob = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)

@@ -250,7 +250,7 @@
     articles: [],
     lookups: {},
     activeId: null,
-    ui: { translation: false, marks: true },
+    ui: { translation: false, marks: true, librarySort: 'order', libraryDir: 'asc' },
   };
   let storageWarned = false;
   let saveTimer = 0;
@@ -408,6 +408,55 @@
     };
   }
 
+  /* ---------- 每篇文章的活跃度（错题本计量） ---------- */
+  // lookups 里每条记录带 articles 数组：某个词在哪几篇文章里被查过。
+  // perArticle 记录该词在每篇文章里各查了几次；没有 perArticle 的旧数据按 articles 均摊不了，退化成「按篇计数」。
+  // 一篇文章的「活跃度」= 这篇文章下所有词的查词次数之和。
+  function articleActivity(articleId) {
+    if (!articleId) return { words: 0, views: 0, wordsList: [] };
+    const wordsList = [];
+    let views = 0;
+    for (const rec of Object.values(state.lookups)) {
+      if (!Array.isArray(rec.articles) || !rec.articles.includes(articleId)) continue;
+      wordsList.push(rec);
+      const per = rec.perArticle && typeof rec.perArticle === 'object' ? Number(rec.perArticle[articleId]) : 0;
+      views += per > 0 ? per : 1; // 旧数据没有 perArticle，保底算 1 次
+    }
+    return { words: wordsList.length, views, wordsList };
+  }
+
+  // 所有文章的活跃度汇总，供文章库排序用
+  function articleStatsMap() {
+    const map = new Map();
+    for (const a of state.articles) map.set(a.id, articleActivity(a.id));
+    return map;
+  }
+
+  function articleOrderIndex(article) {
+    // 添加顺序：用 createdAt；缺失或相同则回退到数组位置
+    if (Number.isFinite(article.createdAt) && article.createdAt > 0) return article.createdAt;
+    return state.articles.indexOf(article);
+  }
+
+  function sortedArticles(sort, dir) {
+    const stats = articleStatsMap();
+    const list = state.articles.slice();
+    const sign = dir === 'desc' ? -1 : 1;
+    list.sort((a, b) => {
+      let diff = 0;
+      if (sort === 'alpha') diff = a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
+      else if (sort === 'active') {
+        const sa = stats.get(a.id) || { views: 0, words: 0 };
+        const sb = stats.get(b.id) || { views: 0, words: 0 };
+        diff = sa.views - sb.views || sa.words - sb.words;
+      } else {
+        diff = articleOrderIndex(a) - articleOrderIndex(b);
+      }
+      return diff * sign;
+    });
+    return list;
+  }
+
   function seedFromContent() {
     const samples = Array.isArray(CONTENT.sampleArticles) ? CONTENT.sampleArticles : [];
     if (!samples.length) return 0;
@@ -439,6 +488,10 @@
         ui: {
           translation: Boolean(stored.ui && stored.ui.translation),
           marks: stored.ui && stored.ui.marks === false ? false : true,
+          librarySort: ['order', 'alpha', 'active'].includes(stored.ui && stored.ui.librarySort)
+            ? stored.ui.librarySort
+            : 'order',
+          libraryDir: stored.ui && stored.ui.libraryDir === 'desc' ? 'desc' : 'asc',
         },
       };
       // 旧版本存下来的对象补全缺省字段，避免渲染时报错
@@ -460,6 +513,8 @@
     }
     document.body.classList.toggle('show-translation', state.ui.translation);
     document.body.classList.toggle('mark-on', state.ui.marks !== false);
+    if (!state.ui.librarySort) state.ui.librarySort = 'order';
+    if (!state.ui.libraryDir) state.ui.libraryDir = 'asc';
     return seeded;
   }
 
@@ -498,30 +553,13 @@
     const article = activeArticle();
     const articleEl = $('#article');
     const emptyEl = $('#empty');
-    const select = $('#article-select');
-    select.innerHTML = '';
-    if (!state.articles.length) {
-      const opt = document.createElement('option');
-      opt.textContent = '没有文章';
-      opt.value = '';
-      select.appendChild(opt);
-      select.disabled = true;
-    } else {
-      select.disabled = false;
-      for (const a of state.articles) {
-        const opt = document.createElement('option');
-        opt.value = a.id;
-        opt.textContent = a.title;
-        if (a.id === state.activeId) opt.selected = true;
-        select.appendChild(opt);
-      }
-    }
 
     if (!state.articles.length) {
       articleEl.hidden = true;
       emptyEl.hidden = false;
       $('#btn-translation').disabled = true;
       $('#btn-delete-article').hidden = true;
+      renderTopbarSwitch(null);
       updateBookCount();
       return;
     }
@@ -538,6 +576,7 @@
     emptyEl.hidden = true;
     $('#btn-translation').disabled = false;
     $('#btn-delete-article').hidden = false;
+    renderTopbarSwitch(article);
 
     $('#article-title').textContent = article.title;
     const sub = $('#article-subtitle');
@@ -582,6 +621,157 @@
     updateCoverageChip();
     updateMetaLooked();
     updateBookCount();
+    if (isLibraryOpen()) renderLibrary();
+  }
+
+  /* ---------- 顶栏文章切换按钮 ---------- */
+  function renderTopbarSwitch(article) {
+    const titleEl = $('#current-article-title');
+    const subEl = $('#current-article-sub');
+    const countEl = $('#article-count');
+    if (!titleEl) return;
+    countEl.textContent = String(state.articles.length);
+    if (!article) {
+      titleEl.textContent = '还没有文章';
+      subEl.textContent = '导入 JSON 开始';
+      return;
+    }
+    titleEl.textContent = article.title;
+    const act = articleActivity(article.id);
+    const bits = [article.level || 'CET-6'];
+    if (article.paragraphs.length) bits.push(`${article.paragraphs.length} 段`);
+    if (act.views) bits.push(`活跃 ${act.views} 次`);
+    subEl.textContent = bits.join(' · ');
+  }
+
+  /* ---------- 文章库 ---------- */
+  function isLibraryOpen() {
+    return !$('#library').hidden;
+  }
+
+  function openLibrary() {
+    $('#library').hidden = false;
+    $('#library-backdrop').hidden = false;
+    document.body.classList.add('drawer-open');
+    $('#btn-library').setAttribute('aria-expanded', 'true');
+    renderLibrary();
+    setTimeout(() => $('#library-search').focus(), 40);
+  }
+
+  function closeLibrary() {
+    $('#library').hidden = true;
+    $('#library-backdrop').hidden = true;
+    if (!isDrawerOpen()) document.body.classList.remove('drawer-open');
+    $('#btn-library').setAttribute('aria-expanded', 'false');
+  }
+
+  function libraryQuery() {
+    return ($('#library-search').value || '').trim().toLowerCase();
+  }
+
+  function matchesQuery(article, q) {
+    if (!q) return true;
+    const hay = `${article.title} ${article.subtitle || ''} ${article.source || ''} ${(article.tags || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  }
+
+  function switchArticle(id) {
+    if (!id || id === state.activeId) {
+      closeLibrary();
+      return;
+    }
+    state.activeId = id;
+    closeCard();
+    invalidateCoverage();
+    saveState();
+    renderArticle();
+    closeLibrary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setLibrarySort(sort, dir) {
+    state.ui.librarySort = sort;
+    state.ui.libraryDir = dir;
+    saveState();
+    syncLibrarySortUi();
+    renderLibrary();
+  }
+
+  function syncLibrarySortUi() {
+    $$('#library-sort .seg').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.sort === state.ui.librarySort);
+    });
+    $('#library-dir-icon').textContent = state.ui.libraryDir === 'desc' ? '↓' : '↑';
+    $('#library-dir').title = state.ui.libraryDir === 'desc' ? '当前降序，点击切升序' : '当前升序，点击切降序';
+  }
+
+  function renderLibrary() {
+    const list = $('#library-list');
+    if (!list) return;
+    syncLibrarySortUi();
+
+    const q = libraryQuery();
+    const all = sortedArticles(state.ui.librarySort, state.ui.libraryDir);
+    const items = all.filter((a) => matchesQuery(a, q));
+    const stats = articleStatsMap();
+    list.innerHTML = '';
+
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'library-empty';
+      empty.innerHTML = state.articles.length
+        ? '<strong>没有匹配的文章</strong>换个关键词试试。'
+        : '<strong>文章库是空的</strong>点右上角「导入 JSON」加几篇进来。';
+      list.appendChild(empty);
+    } else {
+      const fragment = document.createDocumentFragment();
+      for (const article of items) {
+        const stat = stats.get(article.id) || { words: 0, views: 0 };
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lib-item' + (article.id === state.activeId ? ' is-current' : '');
+        btn.dataset.id = article.id;
+        btn.title = article.title;
+
+        const title = document.createElement('span');
+        title.className = 'lib-title';
+        title.textContent = article.title;
+
+        const active = document.createElement('span');
+        const lv = stat.views === 0 ? 0 : Math.min(5, Math.max(1, Math.ceil(Math.log2(stat.views + 1))));
+        active.className = 'lib-active' + (lv ? ` lv${lv}` : '');
+        active.innerHTML = `<i aria-hidden="true"></i>${stat.views ? `${stat.views} 次 · ${stat.words} 词` : '未查'}`;
+        active.title =
+          stat.views ? `这篇文章里查过 ${stat.words} 个词，共 ${stat.views} 次` : '这篇文章还没查过词';
+
+        const meta = document.createElement('span');
+        meta.className = 'lib-meta';
+        const level = document.createElement('span');
+        level.textContent = article.level || 'CET-6';
+        const paras = document.createElement('span');
+        paras.textContent = `${article.paragraphs.length} 段 · ${article.words.length} 词`;
+        meta.append(level, paras);
+        if ((article.tags || []).length) {
+          const tags = document.createElement('span');
+          tags.className = 'lib-tags';
+          article.tags.slice(0, 3).forEach((t) => {
+            const tag = document.createElement('span');
+            tag.className = 'lib-tag';
+            tag.textContent = t;
+            tags.appendChild(tag);
+          });
+          meta.appendChild(tags);
+        }
+
+        btn.append(title, active, meta);
+        fragment.appendChild(btn);
+      }
+      list.appendChild(fragment);
+    }
+
+    const totalViews = Object.values(state.lookups).reduce((s, r) => s + (r.count || 0), 0);
+    const activeCount = Array.from(stats.values()).filter((s) => s.views > 0).length;
+    $('#library-summary').textContent = `${state.articles.length} 篇 · ${activeCount} 篇有查词 · 累计 ${totalViews} 次`;
   }
 
   /* ---------- 覆盖 chip + 弹窗 ---------- */
@@ -880,6 +1070,7 @@ ${lines.join('\n')}
         firstAt: now,
         lastAt: now,
         articles: [],
+        perArticle: {},
       };
       state.lookups[resolved.key] = rec;
     }
@@ -892,11 +1083,17 @@ ${lines.join('\n')}
       if (entry.note) rec.note = entry.note;
       rec.headword = entry.word;
     }
+    if (!Array.isArray(rec.articles)) rec.articles = [];
     if (!rec.articles.includes(article.id)) rec.articles.push(article.id);
+    // 按文章分别计数：文章列表里的「活跃度」就是这些数的和
+    if (!rec.perArticle || typeof rec.perArticle !== 'object') rec.perArticle = {};
+    rec.perArticle[article.id] = (Number(rec.perArticle[article.id]) || 0) + 1;
     scheduleSave();
     applyMarks();
     updateBookCount();
     if (isDrawerOpen()) renderBook();
+    if (isLibraryOpen()) renderLibrary();
+    renderTopbarSwitch(activeArticle());
     return rec;
   }
 
@@ -966,6 +1163,40 @@ ${lines.join('\n')}
     return items;
   }
 
+  // 把 lookups 里的 articleId 映射成文章标题，找不到就显示占位
+  function articleTitleOf(id) {
+    const found = state.articles.find((a) => a.id === id);
+    return found ? found.title : '（已删除的文章）';
+  }
+
+  function renderBookSources(rec) {
+    const wrap = document.createElement('span');
+    wrap.className = 'bi-sources';
+    wrap.hidden = true;
+    const ids = Array.isArray(rec.articles) ? rec.articles : [];
+    if (!ids.length) {
+      const none = document.createElement('span');
+      none.className = 'bi-source-none';
+      none.textContent = '（这篇的原文已不在库里）';
+      wrap.appendChild(none);
+      return wrap;
+    }
+    const label = document.createElement('span');
+    label.className = 'bi-source-label';
+    label.textContent = `出现在 ${ids.length} 篇`;
+    wrap.appendChild(label);
+    for (const id of ids) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'bi-source-chip';
+      chip.dataset.articleId = id;
+      chip.textContent = articleTitleOf(id);
+      chip.title = `跳到《${articleTitleOf(id)}》`;
+      wrap.appendChild(chip);
+    }
+    return wrap;
+  }
+
   function renderBook() {
     const list = $('#book-list');
     const items = bookItems();
@@ -1014,6 +1245,11 @@ ${lines.join('\n')}
           main.appendChild(note);
         }
 
+        // 与文章一一对应：展开后列出这个词出现在哪几篇，可点击直达
+        const sources = renderBookSources(rec);
+        sources.hidden = true;
+        main.appendChild(sources);
+
         const meta = document.createElement('div');
         meta.className = 'bi-meta';
         const count = document.createElement('span');
@@ -1037,9 +1273,11 @@ ${lines.join('\n')}
     const wordBtn = $('.bi-word', item);
     const zh = $('.bi-zh', item);
     const note = $('.bi-note', item);
+    const sources = $('.bi-sources', item);
     const open = zh.hidden;
     zh.hidden = !open;
     if (note) note.hidden = !open;
+    if (sources) sources.hidden = !open;
     item.classList.toggle('is-open', open);
     wordBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
@@ -1449,13 +1687,29 @@ ${lines.join('\n')}
 
   /* ---------- 事件绑定 ---------- */
   function bindEvents() {
-    $('#article-select').addEventListener('change', (e) => {
-      state.activeId = e.target.value || null;
-      closeCard();
-      saveState();
-      invalidateCoverage();
-      renderArticle();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    // 文章库
+    $('#btn-library').addEventListener('click', () => (isLibraryOpen() ? closeLibrary() : openLibrary()));
+    $('#library-close').addEventListener('click', closeLibrary);
+    $('#library-backdrop').addEventListener('click', closeLibrary);
+    $('#btn-library-import').addEventListener('click', () => {
+      closeLibrary();
+      openImportDialog();
+    });
+    $('#library-search').addEventListener('input', renderLibrary);
+    $('#library-sort').addEventListener('click', (e) => {
+      const seg = e.target.closest('.seg');
+      if (seg) {
+        setLibrarySort(seg.dataset.sort, state.ui.libraryDir);
+        return;
+      }
+      if (e.target.closest('#library-dir')) {
+        const next = state.ui.libraryDir === 'desc' ? 'asc' : 'desc';
+        setLibrarySort(state.ui.librarySort, next);
+      }
+    });
+    $('#library-list').addEventListener('click', (e) => {
+      const item = e.target.closest('.lib-item');
+      if (item) switchArticle(item.dataset.id);
     });
 
     $('#paragraphs').addEventListener('click', (e) => {
@@ -1533,6 +1787,13 @@ ${lines.join('\n')}
     $('#book-search').addEventListener('input', renderBook);
     $('#book-sort').addEventListener('change', renderBook);
     $('#book-list').addEventListener('click', (e) => {
+      const chip = e.target.closest('.bi-source-chip');
+      if (chip) {
+        const id = chip.dataset.articleId;
+        closeDrawer();
+        switchArticle(id);
+        return;
+      }
       const wordBtn = e.target.closest('.bi-word');
       if (wordBtn) toggleBookItem(wordBtn.closest('.book-item'));
     });
@@ -1684,11 +1945,18 @@ ${lines.join('\n')}
       } catch (err) {
         /* ignore */
       }
-      state = { version: 1, articles: [], lookups: {}, activeId: null, ui: { translation: false, marks: true } };
+      state = {
+        version: 1,
+        articles: [],
+        lookups: {},
+        activeId: null,
+        ui: { translation: false, marks: true, librarySort: 'order', libraryDir: 'asc' },
+      };
       setTranslation(false);
       setMarks(true);
       closeCard();
       closeDrawer();
+      closeLibrary();
       renderAll();
       toast('数据已清空');
     });
@@ -1716,6 +1984,10 @@ ${lines.join('\n')}
           closeCard();
           return;
         }
+        if (isLibraryOpen()) {
+          closeLibrary();
+          return;
+        }
         if (isDrawerOpen()) {
           closeDrawer();
           return;
@@ -1728,6 +2000,10 @@ ${lines.join('\n')}
         e.preventDefault();
         if (isDrawerOpen()) closeDrawer();
         else openDrawer();
+      } else if (key === 'l') {
+        e.preventDefault();
+        if (isLibraryOpen()) closeLibrary();
+        else openLibrary();
       } else if (key === 't') {
         e.preventDefault();
         setTranslation(!state.ui.translation);
@@ -1783,6 +2059,7 @@ ${lines.join('\n')}
     setTranslation(state.ui.translation);
     setMarks(state.ui.marks !== false);
     renderAll();
+    syncLibrarySortUi();
     if (seeded) {
       setTimeout(() => toast('已载入示例文章，点「导入 JSON」换成你自己的'), 600);
     }

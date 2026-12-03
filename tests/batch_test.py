@@ -16,6 +16,17 @@ def check(name, cond, extra=""):
         fails.append(name)
 
 
+def article_count(page):
+    return int(page.locator("#article-count").inner_text().strip())
+
+
+def switch_to(page, article_id):
+    page.click("#btn-library")
+    page.wait_for_timeout(250)
+    page.click(f'.lib-item[data-id="{article_id}"]')
+    page.wait_for_timeout(350)
+
+
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True)
     page = b.new_context(viewport={"width": 1440, "height": 1000}).new_page()
@@ -65,12 +76,12 @@ with sync_playwright() as p:
     page.wait_for_timeout(300)
     status = page.locator("#import-status").inner_text()
     check("校验模式有表格", page.locator(".cover-table").count() == 1)
-    check("校验模式不写入", page.locator("#article-select option").count() == 2, page.locator("#article-select option").count())
+    check("校验模式不写入", article_count(page) == 2, article_count(page))
     print("   validate:", status[:110].replace("\n", " "))
 
     page.click("#btn-import-paste")
     page.wait_for_timeout(400)
-    check("合集导入 2 篇", page.locator("#article-select option").count() == 4, page.locator("#article-select option").count())
+    check("合集导入 2 篇", article_count(page) == 4, article_count(page))
     status = page.locator("#import-status").inner_text()
     check("导入状态提示新增 2 篇", "新增 2 篇" in status, status[:80])
     check("覆盖率不足有警告", "词表没铺满" in status, status[:120])
@@ -82,8 +93,8 @@ with sync_playwright() as p:
     page.fill("#import-text", json.dumps({"articles": [changed]}, ensure_ascii=False))
     page.click("#btn-import-paste")
     page.wait_for_timeout(350)
-    check("同 id 覆盖不新增", page.locator("#article-select option").count() == 4, page.locator("#article-select option").count())
-    check("覆盖后标题更新", "v2" in page.locator("#article-select option:checked").inner_text())
+    check("同 id 覆盖不新增", article_count(page) == 4, article_count(page))
+    check("覆盖后标题更新", "v2" in page.locator("#current-article-title").inner_text())
 
     # 坏篇不影响好篇
     broken_batch = {"articles": [{"title": "Bad One", "paragraphs": []}, {
@@ -95,11 +106,11 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     status = page.locator("#import-status").inner_text()
     check("部分失败仍导入其余", "新增 1 篇" in status and "1 篇失败" in status, status[:120])
-    check("文章数变 5", page.locator("#article-select option").count() == 5, page.locator("#article-select option").count())
+    check("文章数变 5", article_count(page) == 5, article_count(page))
     page.click("#import-close")
 
     # 缺中文释义在词卡里应提示可补
-    page.select_option("#article-select", "batch-a")
+    switch_to(page, "batch-a")
     page.wait_for_timeout(300)
     w = page.locator('.w[data-key="students"]').first
     w.click()
