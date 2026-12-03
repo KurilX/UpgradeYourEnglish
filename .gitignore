@@ -1,6 +1,7 @@
 # 测试产生的临时截图与导出
 tests/_shots/
 tests/_fill/
+tests/_live.png
 
 # 系统 / 编辑器
 .DS_Store

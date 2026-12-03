@@ -2,6 +2,10 @@
 
 一个纯离线的英语精读单页：英文正文默认**只显示英文**，点单词才出中文卡片；查过的词自动标红，查得越多颜色越深；错题本默认也只露英文。
 
+**在线版**：<https://kurilx.github.io/UpgradeYourEnglish/>（GitHub Pages，push 到 `main` 自动部署）
+
+也可以双击本地的 `index.html` 直接用，效果一样，数据都存在你自己的浏览器里。
+
 ## 怎么用
 
 1. 双击 `index.html`（或者拖进浏览器）即可，不需要服务器、不需要联网。
@@ -57,7 +61,10 @@ English-CET6/
 │  ├─ batch_test.py              # 批量导入 + 校验模式测试
 │  ├─ coverage_ui_test.py        # 词表覆盖 UI 测试
 │  ├─ coverage_check.py          # 纯静态：离线复核 JSON 词表覆盖率
+│  ├─ live_check.py              # 线上站点冒烟（跑 GitHub Pages 版本）
 │  └─ check_encoding.py          # 扫乱码
+├─ .github/workflows/
+│  └─ deploy-pages.yml           # push main → 自动部署到 GitHub Pages
 ├─ PROMPTS.md                    # 四套提示词 + 导入规则
 └─ README.md
 ```
