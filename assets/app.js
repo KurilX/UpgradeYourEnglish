@@ -34,6 +34,7 @@
     return String(word)
       .toLowerCase()
       .replace(/[\u2018\u2019]/g, "'")
+      .replace(/\s+/g, ' ')
       .replace(/^[^a-z]+/i, '')
       .replace(/[^a-z']+$/i, '')
       .trim();
@@ -125,11 +126,76 @@
     const k = keyOf(surface);
     const hit = index.get(k);
     if (hit) return { key: keyOf(hit.word), entry: hit };
+    // 词组（含空格）不做变形回退，避免 "human beings" 被拆成单个词去猜
+    if (k.includes(' ')) return { key: k, entry: null };
     for (const candidate of lemmaCandidates(k)) {
       const found = index.get(candidate);
       if (found) return { key: keyOf(found.word), entry: found };
     }
     return { key: k, entry: null };
+  }
+
+  /* ---------- 多词词组（human beings / in spite of） ---------- */
+  // 单个单词的切分规则：字母（可含撇号）+ 可选连字符组合
+  const WORD_RE = /[A-Za-z]+(?:['\u2019][A-Za-z]+)*(?:-[A-Za-z]+(?:['\u2019][A-Za-z]+)*)*/g;
+
+  // 词表里带空格的条目视为词组，按最长优先编译成一条 sticky 正则，
+  // 在分词时优先整体匹配，避免被拆成两个没有关联的单词。
+  const phraseCache = new WeakMap();
+
+  function getPhraseRegex(article) {
+    if (!article) return null;
+    if (phraseCache.has(article)) return phraseCache.get(article);
+    const phrases = [];
+    for (const entry of article.words || []) {
+      for (const raw of [entry.word, ...(entry.forms || [])]) {
+        const p = String(raw || '').trim();
+        if (/\s/.test(p)) phrases.push(p);
+      }
+    }
+    if (!phrases.length) {
+      phraseCache.set(article, null);
+      return null;
+    }
+    const uniq = Array.from(new Set(phrases.map((p) => p.replace(/\s+/g, ' ')).filter(Boolean)));
+    uniq.sort((a, b) => b.length - a.length);
+    const escaped = uniq.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
+    const rx = new RegExp(`(?:${escaped.join('|')})`, 'iy');
+    phraseCache.set(article, rx);
+    return rx;
+  }
+
+  function matchPhraseAt(text, pos, rx) {
+    if (!rx) return null;
+    rx.lastIndex = pos;
+    const m = rx.exec(text);
+    if (!m || m.index !== pos) return null;
+    return m[0];
+  }
+
+  function invalidatePhrases(article) {
+    phraseCache.delete(article);
+  }
+
+  // 统一分词：返回 [{start, end, surface}]，词组会作为整体出现
+  function tokenizeEnglish(text, article) {
+    const tokens = [];
+    const phraseRx = getPhraseRegex(article);
+    WORD_RE.lastIndex = 0;
+    let m;
+    while ((m = WORD_RE.exec(text))) {
+      const start = m.index;
+      let surface = m[0];
+      let end = start + surface.length;
+      const phrase = matchPhraseAt(text, start, phraseRx);
+      if (phrase) {
+        surface = phrase;
+        end = start + phrase.length;
+      }
+      tokens.push({ start, end, surface });
+      WORD_RE.lastIndex = end;
+    }
+    return tokens;
   }
 
   /* ---------- 数据规范化 ---------- */
@@ -356,12 +422,17 @@
   }
 
   // 把一段英文切成“实词”键列表：去功能词、连字符拆成左右两半、丢掉空串
-  function contentKeysOf(text) {
+  // 词组整体算一个键（human beings 不再拆成 human + beings）
+  function contentKeysOf(text, article) {
     const out = [];
-    WORD_RE.lastIndex = 0;
-    let m;
-    while ((m = WORD_RE.exec(text))) {
-      for (const part of m[0].split('-')) {
+    for (const token of tokenizeEnglish(text, article)) {
+      const surface = token.surface;
+      if (surface.includes(' ')) {
+        const k = keyOf(surface);
+        if (k && !FUNCTION_WORDS.has(k)) out.push(k);
+        continue;
+      }
+      for (const part of surface.split('-')) {
         const k = keyOf(part);
         if (!k || FUNCTION_WORDS.has(k)) continue;
         out.push(k);
@@ -383,7 +454,7 @@
     const missingByPara = [];
     for (const [i, para] of article.paragraphs.entries()) {
       const inPara = new Set();
-      for (const k of contentKeysOf(para.en)) {
+      for (const k of contentKeysOf(para.en, article)) {
         const stem = stemOf(k);
         if (resolveEntry(k, article).entry || coveredStems.has(stem)) continue;
         if (!seen.has(stem)) {
@@ -396,7 +467,7 @@
     }
     const contentStems = new Set();
     for (const para of article.paragraphs) {
-      for (const k of contentKeysOf(para.en)) contentStems.add(stemOf(k));
+      for (const k of contentKeysOf(para.en, article)) contentStems.add(stemOf(k));
     }
     const total = contentStems.size;
     return {
@@ -519,22 +590,19 @@
   }
 
   /* ---------- 渲染：正文 ---------- */
-  const WORD_RE = /[A-Za-z]+(?:['\u2019][A-Za-z]+)*(?:-[A-Za-z]+(?:['\u2019][A-Za-z]+)*)*/g;
-
   function buildParagraph(en, article, paraIndex) {
     const p = document.createElement('p');
     p.className = 'en';
     p.dataset.para = String(paraIndex);
 
     let last = 0;
-    let match;
-    WORD_RE.lastIndex = 0;
-    while ((match = WORD_RE.exec(en))) {
-      if (match.index > last) p.appendChild(document.createTextNode(en.slice(last, match.index)));
-      const surface = match[0];
+    for (const token of tokenizeEnglish(en, article)) {
+      if (token.start > last) p.appendChild(document.createTextNode(en.slice(last, token.start)));
+      const surface = token.surface;
       const resolved = resolveEntry(surface, article);
       const span = document.createElement('span');
       span.className = 'w';
+      if (surface.includes(' ')) span.classList.add('w-phrase');
       span.tabIndex = 0;
       span.setAttribute('role', 'button');
       span.dataset.word = surface;
@@ -542,7 +610,7 @@
       span.textContent = surface;
       span.title = resolved.entry ? '点击查看释义' : '点击查看 / 该词本文未收录';
       p.appendChild(span);
-      last = match.index + surface.length;
+      last = token.end;
     }
     if (last < en.length) p.appendChild(document.createTextNode(en.slice(last)));
 
@@ -1762,6 +1830,7 @@ ${lines.join('\n')}
       }
       article.updatedAt = Date.now();
       indexCache.delete(article);
+      invalidatePhrases(article);
       invalidateCoverage();
       const rec = state.lookups[key];
       if (rec) {

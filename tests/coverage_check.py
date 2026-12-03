@@ -1,4 +1,13 @@
-"""独立复算覆盖率（不依赖子会话自检）"""
+"""独立复算覆盖率（不依赖页面实现）
+
+用法：
+    python tests/coverage_check.py data
+    python tests/coverage_check.py data tests/_fill
+
+规则与页面保持一致：
+- 只统计「实词」；冠词/介词/连词/代词/助动词/数词等函数词跳过
+- 词表里带空格的条目算固定词组，会先从正文里整体抹掉，避免被拆成单词误报
+"""
 import json, re, sys
 from pathlib import Path
 
@@ -36,25 +45,45 @@ def stem(w):
     return w
 
 
-def keyset(article):
-    ks = set()
+def collect(article):
+    singles, phrases = set(), []
     for p in article["paragraphs"]:
         for w in p.get("words") or []:
-            ks.add(stem(str(w.get("word", ""))))
+            if isinstance(w, str):
+                singles.add(stem(w))
+                continue
+            word = str(w.get("word", "")).strip()
+            if " " in word:
+                phrases.append(word)
+            else:
+                singles.add(stem(word))
             for f in w.get("forms") or []:
-                ks.add(stem(str(f)))
-    return ks - {""}
+                if " " in str(f):
+                    phrases.append(str(f))
+                else:
+                    singles.add(stem(str(f)))
+    singles.discard("")
+    phrases = sorted(set(phrases), key=len, reverse=True)
+    return singles, phrases
+
+
+def mask_phrases(text, phrases):
+    """把已收录的词组从正文里抹掉（替换成等长空格），避免被拆词误报"""
+    for ph in phrases:
+        pattern = r"\s+".join(re.escape(part) for part in ph.split())
+        text = re.sub(pattern, lambda m: " " * len(m.group(0)), text, flags=re.I)
+    return text
 
 
 for folder in sys.argv[1:] or ["data"]:
-    for p in sorted((root / folder).glob("example-*.json")):
-        a = json.loads(p.read_text(encoding="utf-8-sig"))
-        have = keyset(a)
-        total_missing = []
-        per = []
-        for i, par in enumerate(a["paragraphs"], 1):
+    for path in sorted((root / folder).glob("example-*.json")):
+        article = json.loads(path.read_text(encoding="utf-8-sig"))
+        have, phrases = collect(article)
+        total_missing, per = [], []
+        for par in article["paragraphs"]:
+            text = mask_phrases(par["en"], phrases)
             miss, seen = [], set()
-            for m in WORD.finditer(par["en"]):
+            for m in WORD.finditer(text):
                 k = m.group(0).lower()
                 if k in FUNCTION or stem(k) in have or stem(k) in seen:
                     continue
@@ -63,5 +92,5 @@ for folder in sys.argv[1:] or ["data"]:
             per.append(len(miss))
             total_missing += miss
         status = "OK" if not total_missing else "MISS"
-        print(f"{status:4s} {folder}/{p.name}: per-para missing={per} total={len(total_missing)}"
-              + (f"  e.g. {total_missing[:8]}" if total_missing else ""))
+        extra = f"  e.g. {total_missing[:8]}" if total_missing else ""
+        print(f"{status:4s} {folder}/{path.name}: per-para missing={per} total={len(total_missing)}{extra}")

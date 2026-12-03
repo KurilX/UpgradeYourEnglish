@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "cet6-reader/article@1",
   "title": "CET-6 精读本 · 文章格式",
-  "description": "一篇文章的完整数据。批量导入时把多个这样的对象放进数组，或放进 { articles: [...] } 里。词表要求覆盖正文中所有名词/动词/形容词/副词。",
+  "description": "一篇文章的完整数据。批量导入时把多个这样的对象放进数组，或放进 { articles: [...] } 里。词表要求覆盖正文中所有名词/动词/形容词/副词；连续多词构成固定搭配时整体作为一个词条。",
   "type": "object",
   "required": ["title", "paragraphs"],
   "properties": {
@@ -26,7 +26,7 @@
           "en": { "type": "string", "description": "英文原文段落（必填）" },
           "zh": { "type": "string", "description": "该段中文翻译（可选）" },
           "words": {
-            "description": "本段词表。应当覆盖本段所有名词/动词/形容词/副词，且每条 zh 非空。数组写法最常用；也兼容 { \"word\": \"中文\" } 词典写法",
+            "description": "本段词表。应当覆盖本段所有名词/动词/形容词/副词，且每条 zh 非空。固定词组（human beings / take place）整体作为一条。数组写法最常用；也兼容 { \"word\": \"中文\" } 词典写法",
             "oneOf": [
               { "type": "array", "items": { "$ref": "#/definitions/word" } },
               {
@@ -53,15 +53,18 @@
       "type": "object",
       "required": ["word", "zh"],
       "properties": {
-        "word": { "type": "string", "description": "词的原形（推荐）或原文拼写" },
-        "zh": { "type": "string", "minLength": 1, "description": "中文释义（必填，不能为空），多个义项用中文分号隔开" },
-        "pos": { "type": "string", "description": "词性，如 n. / v. / adj. / adv." },
-        "phonetic": { "type": "string", "description": "音标，如 /rɪˈzɒlv/" },
+        "word": {
+          "type": "string",
+          "description": "词的原形（推荐）或原文拼写。固定词组用原文形式、中间一个半角空格，如 \"human beings\"、\"take place\"；词组会作为整体在正文里被识别和高亮"
+        },
+        "zh": { "type": "string", "minLength": 1, "description": "中文释义（必填，不能为空），多个义项用中文分号隔开；词组填整个词组的意思" },
+        "pos": { "type": "string", "description": "词性，如 n. / v. / adj. / adv. / phrase" },
+        "phonetic": { "type": "string", "description": "音标，如 /rɪˈzɒlv/；词组可留空" },
         "note": { "type": "string", "description": "搭配、例句、辨析等提示" },
         "forms": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "原文里出现的变形，如 collapsed / achievements"
+          "description": "原文里出现的变形，如 collapsed / achievements；词组变形写原文形式，如 carrying out"
         }
       }
     }

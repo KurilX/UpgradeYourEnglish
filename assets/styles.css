@@ -452,6 +452,15 @@ body.show-translation .zh { display: block; }
 .w:focus-visible { outline: 2px solid var(--seal); outline-offset: 1px; }
 .w.is-active { background: var(--seal-tint); box-shadow: 0 0 0 2px var(--seal-tint); }
 
+/* 词组：整体可点，用细下划线区分“这不是一个单词” */
+.w-phrase {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.w-phrase:hover { text-decoration-color: var(--seal); }
+
 /* 查过的词：按热度分级 */
 body.mark-on .w[data-lv="1"] { color: var(--mark-1); }
 body.mark-on .w[data-lv="2"] { color: var(--mark-2); }

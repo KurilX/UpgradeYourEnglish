@@ -16,8 +16,8 @@ window.CONTENT = (() => {
     tags: ['topic-one', 'topic-two'],
     paragraphs: [
       {
-        en: 'The English paragraph exactly as it appears in the original text.',
-        zh: '这一段的中文翻译。',
+        en: 'For example, human beings learn by imitation.',
+        zh: '例如，人类通过模仿来学习。',
         words: [
           {
             word: 'example',
@@ -26,6 +26,19 @@ window.CONTENT = (() => {
             zh: '例子；范例',
             note: 'for example 例如；set an example 树立榜样',
             forms: ['examples'],
+          },
+          {
+            word: 'human beings',
+            pos: 'n.',
+            zh: '人类',
+            note: '空格分隔的固定搭配要整体作为一个词条，不要拆成 human + being 两条',
+          },
+          {
+            word: 'imitation',
+            phonetic: '/ˌɪmɪˈteɪʃn/',
+            pos: 'n.',
+            zh: '模仿；仿效',
+            note: 'learn by imitation 通过模仿学习',
           },
         ],
       },
@@ -36,6 +49,26 @@ window.CONTENT = (() => {
     schema: 'cet6-reader/collection@1',
     articles: [template],
   };
+
+  /* ------------------------------------------------------------
+     词组规则：空格分开但合起来有独立含义的组合，必须整体收成一个词条
+     ------------------------------------------------------------ */
+  const PHRASE_RULES = `【词组规则 · 空格分开的固定搭配】
+1. 只要原文里有**连续两个及以上单词**共同表达一个不能靠逐词直译理解的意思，就必须把它们整体作为一个词条：
+   "word": "human beings"（不是 human + beings 两条），"zh": "人类"。
+   典型类型：
+   - 固定名词短语：human beings / climate change / social media / public transport / mental health / carbon footprint / peer pressure / work-life balance
+   - 动词短语：take place / carry out / come up with / look forward to / break down / give up / put off / end up / point out / figure out
+   - 介词/连接短语：in spite of / as a result of / in terms of / on behalf of / by means of / rather than
+   - 习语与固定表达：make a difference / play a role / take for granted / in the long run
+2. 判定标准：如果把这个组合拆开逐词翻译，意思会变味或读不通，就应该整体收录。
+   反例（不要收）：the morning / his book / very good —— 这类只是"限定词/程度词 + 普通词"，逐词能懂。
+3. 词组的 word 用原文里出现的形式（小写即可），**中间用一个半角空格**；不要加前后空格。
+4. 词组条目同样必须有 zh，而且译文要是这个词组的意思，不是两个词义拼起来。
+   例：{"word": "human beings", "pos": "n.", "zh": "人类"}
+5. 词组里的单个词，如果单独出现时也有独立含义、且原文里也这么用过，可以**同时**保留单词条目；但不要用单词条目去替代词组条目。
+6. 词组不做词形变化，不需要 forms；如果原文用的是变形（如 carrying out），word 写基础形式（carry out），forms 里写原文形式。
+7. 同一个词组只收一条。`;
 
   /* ------------------------------------------------------------
      全量词表规则：名词 / 动词 / 形容词 / 副词 全部要收，且 zh 不能为空
@@ -51,8 +84,10 @@ window.CONTENT = (() => {
 5. word 写原形；原文用的是变形（collapsed / achievements / allocates）时，把变形放进 forms 数组。没有常见原形的词直接写原文拼写。
 6. 同一个词根只出现一条词条，不要重复。
 
+${PHRASE_RULES}
+
 【自检 · 输出前必须执行】
-逐段统计：该段原文里的每个实词，是否都能在 words 里找到（原形或 forms 中任一形式）？
+逐段统计：该段原文里的每个实词，是否都能在 words 里找到（原形或 forms 中任一形式）？词组是否整体作为一个词条收录？
 把缺的补上，直到每段实词覆盖率为 100%。
 在 JSON 之外**不要**额外输出自检结果；自检只影响你输出的内容。`;
 

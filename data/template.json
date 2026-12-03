@@ -8,8 +8,8 @@
   "tags": ["topic-one", "topic-two"],
   "paragraphs": [
     {
-      "en": "The English paragraph exactly as it appears in the original text.",
-      "zh": "这一段的中文翻译。",
+      "en": "For example, human beings learn by imitation.",
+      "zh": "例如，人类通过模仿来学习。",
       "words": [
         {
           "word": "example",
@@ -18,6 +18,19 @@
           "zh": "例子；范例",
           "note": "for example 例如；set an example 树立榜样",
           "forms": ["examples"]
+        },
+        {
+          "word": "human beings",
+          "pos": "n.",
+          "zh": "人类",
+          "note": "空格分隔的固定搭配要整体作为一个词条，不要拆成 human + being 两条"
+        },
+        {
+          "word": "imitation",
+          "phonetic": "/ˌɪmɪˈteɪʃn/",
+          "pos": "n.",
+          "zh": "模仿；仿效",
+          "note": "learn by imitation 通过模仿学习"
         }
       ]
     }

@@ -33,7 +33,7 @@
 
 快捷键：<kbd>L</kbd> 文章库 · <kbd>B</kbd> 错题本 · <kbd>T</kbd> 译文 · <kbd>M</kbd> 标红 · <kbd>Esc</kbd> 关弹层 · <kbd>Ctrl/⌘ + Enter</kbd> 导入框内快速提交。
 
-## 词表要求：全量收录
+## 词表要求：全量收录 + 词组整体收录
 
 正文里**每一个名词、动词、形容词、副词**都要有词条，且 `zh` 不能为空。只收录「重点词」的做法会让大量词点开是空的，所以现在：
 
@@ -42,6 +42,17 @@
 - 缺词时可以一键复制清单，连同「补全词表」提示词一起丢给模型。
 
 唯一排除的是冠词、介词、连词、代词、助动词/情态动词、数词这些功能词。
+
+**空格分开但合起来有独立含义的固定搭配必须整体收成一条**，例如：
+
+```json
+{ "word": "human beings", "pos": "n.", "zh": "人类" }
+{ "word": "take place",  "pos": "v.", "zh": "发生；举行" }
+```
+
+不要写成 `human` + `beings` 两条——那会让正文把它们当两个词处理，读者点开也只得到两个拼接的释义。页面会把这些带空格的条目编译成词组正则，在正文里**整体匹配、整体高亮、整体计数**，并加下划线区别于单个单词。
+
+属于函数词但与实词构成短语的（`in spite of`、`as a result of`）同样按词组收录。
 
 ## 文件结构
 
@@ -63,6 +74,7 @@ English-CET6/
 │  ├─ batch_test.py              # 批量导入 + 校验模式测试
 │  ├─ coverage_ui_test.py        # 词表覆盖 UI 测试
 │  ├─ library_test.py            # 文章库 / 上次打开 / 活跃度 / 排序 / 错题本对应
+│  ├─ phrase_test.py             # 词组识别（human beings / take place）
 │  ├─ coverage_check.py          # 纯静态：离线复核 JSON 词表覆盖率
 │  ├─ live_check.py              # 线上站点冒烟（跑 GitHub Pages 版本）
 │  └─ check_encoding.py          # 扫乱码
@@ -81,6 +93,7 @@ python tests/smoke.py
 python tests/batch_test.py
 python tests/coverage_ui_test.py
 python tests/library_test.py
+python tests/phrase_test.py
 python tests/coverage_check.py data
 python tests/check_encoding.py
 ```
