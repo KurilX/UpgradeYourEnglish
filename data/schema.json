@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "cet6-reader/article@1",
   "title": "CET-6 精读本 · 文章格式",
-  "description": "一篇文章的完整数据。批量导入时把多个这样的对象放进数组，或放进 { articles: [...] } 里。词表要求覆盖正文中所有名词/动词/形容词/副词；连续多词构成固定搭配时整体作为一个词条。",
+  "description": "一篇文章的完整数据。批量导入时把多个这样的对象放进数组，或放进 { articles: [...] } 里。词表要求覆盖正文中所有名词/动词/形容词/副词；连续多词构成固定搭配时整体作为一个词条；每个实词尽量给出同词根派生词。",
   "type": "object",
   "required": ["title", "paragraphs"],
   "properties": {
@@ -55,17 +55,33 @@
       "properties": {
         "word": {
           "type": "string",
-          "description": "词的原形（推荐）或原文拼写。固定词组用原文形式、中间一个半角空格，如 \"human beings\"、\"take place\"；词组会作为整体在正文里被识别和高亮"
+          "description": "词的原形（推荐）或原文拼写。固定词组用原文形式、中间一个半角空格，如 \"human beings\"、\"take place\""
         },
-        "zh": { "type": "string", "minLength": 1, "description": "中文释义（必填，不能为空），多个义项用中文分号隔开；词组填整个词组的意思" },
+        "zh": { "type": "string", "minLength": 1, "description": "中文释义（必填，不能为空），多个义项用中文分号隔开" },
         "pos": { "type": "string", "description": "词性，如 n. / v. / adj. / adv. / phrase" },
-        "phonetic": { "type": "string", "description": "音标，如 /rɪˈzɒlv/；词组可留空" },
+        "phonetic": { "type": "string", "description": "音标，如 /rɪˈzɒlv/" },
         "note": { "type": "string", "description": "搭配、例句、辨析等提示" },
         "forms": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "原文里出现的变形，如 collapsed / achievements；词组变形写原文形式，如 carrying out"
+          "description": "原文里出现的变形，如 collapsed / achievements"
+        },
+        "family": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/derivative" },
+          "description": "同词根派生词（可选）。对常见实词建议填写，让读者一次看到词族全貌"
         }
+      }
+    },
+    "derivative": {
+      "type": "object",
+      "required": ["word", "zh"],
+      "properties": {
+        "word": { "type": "string", "description": "派生词，如 decision / decisive" },
+        "pos": { "type": "string", "description": "词性" },
+        "zh": { "type": "string", "minLength": 1, "description": "中文含义" },
+        "phonetic": { "type": "string", "description": "音标（可选）" },
+        "note": { "type": "string", "description": "用法提示（可选）" }
       }
     }
   }

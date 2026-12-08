@@ -16,8 +16,8 @@ window.CONTENT = (() => {
     tags: ['topic-one', 'topic-two'],
     paragraphs: [
       {
-        en: 'For example, human beings learn by imitation.',
-        zh: '例如，人类通过模仿来学习。',
+        en: 'For example, human beings learn by imitation and make decisions.',
+        zh: '例如，人类通过模仿来学习并做出决定。',
         words: [
           {
             word: 'example',
@@ -26,6 +26,10 @@ window.CONTENT = (() => {
             zh: '例子；范例',
             note: 'for example 例如；set an example 树立榜样',
             forms: ['examples'],
+            family: [
+              { word: 'exemplary', pos: 'adj.', zh: '模范的；典范的' },
+              { word: 'exemplify', pos: 'v.', zh: '举例说明；是……的典范' },
+            ],
           },
           {
             word: 'human beings',
@@ -34,11 +38,28 @@ window.CONTENT = (() => {
             note: '空格分隔的固定搭配要整体作为一个词条，不要拆成 human + being 两条',
           },
           {
+            word: 'decide',
+            phonetic: '/dɪˈsaɪd/',
+            pos: 'v.',
+            zh: '决定；下定决心',
+            forms: ['decided', 'deciding'],
+            family: [
+              { word: 'decision', pos: 'n.', zh: '决定；决心' },
+              { word: 'decisive', pos: 'adj.', zh: '决定性的；果断的' },
+              { word: 'decisively', pos: 'adv.', zh: '果断地；决定性地' },
+              { word: 'undecided', pos: 'adj.', zh: '未决定的；犹豫不决的' },
+            ],
+          },
+          {
             word: 'imitation',
             phonetic: '/ˌɪmɪˈteɪʃn/',
             pos: 'n.',
             zh: '模仿；仿效',
             note: 'learn by imitation 通过模仿学习',
+            family: [
+              { word: 'imitate', pos: 'v.', zh: '模仿；仿效' },
+              { word: 'imitative', pos: 'adj.', zh: '模仿的；仿效的' },
+            ],
           },
         ],
       },
@@ -83,6 +104,17 @@ window.CONTENT = (() => {
 4. zh 绝对不能为空字符串或省略。若是多义词，给 1-3 个义项，用中文分号隔开；以该词在本文中的意思为主。
 5. word 写原形；原文用的是变形（collapsed / achievements / allocates）时，把变形放进 forms 数组。没有常见原形的词直接写原文拼写。
 6. 同一个词根只出现一条词条，不要重复。
+7. **同词根派生词**：对每个实词（名词/动词/形容词/副词），如果它有常见的派生词（如 decide → decision / decisive / decidedly），必须在该词条里加一个 family 数组，列出派生词及其含义。格式：
+   "family": [
+     { "word": "decision", "pos": "n.", "zh": "决定；决心" },
+     { "word": "decisive", "pos": "adj.", "zh": "决定性的；果断的" }
+   ]
+   规则：
+   - family 里的每个派生词必须有 word + zh，pos 尽量给（n./v./adj./adv.）；phonetic、note 可选。
+   - 派生词范围：常见名词化（decide→decision）、形容词化（decide→decisive）、副词化（decide→decisively）、反义加前缀（accurate→inaccurate）、使动加前缀（able→enable）等。
+   - 只列 CET-6 级别常见的派生词，不要列生僻变体；每个词条 2-4 个派生词即可。
+   - 如果某词没有常见派生词（如 January、routine 这类），可以省略 family 字段。
+   - 词组（如 human beings）不需要 family。
 
 ${PHRASE_RULES}
 
@@ -119,7 +151,11 @@ ${FULL_COVERAGE_RULES}
           "pos": "n. / v. / adj. / adv.",
           "zh": "中文释义（必填，不能为空）",
           "note": "可选：搭配、例句、辨析",
-          "forms": ["原文中实际出现的变形"]
+          "forms": ["原文中实际出现的变形"],
+          "family": [
+            { "word": "派生词1", "pos": "n.", "zh": "中文含义" },
+            { "word": "派生词2", "pos": "adj.", "zh": "中文含义" }
+          ]
         }
       ]
     }

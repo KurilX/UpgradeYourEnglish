@@ -8,8 +8,8 @@
   "tags": ["topic-one", "topic-two"],
   "paragraphs": [
     {
-      "en": "For example, human beings learn by imitation.",
-      "zh": "例如，人类通过模仿来学习。",
+      "en": "For example, human beings learn by imitation and make decisions.",
+      "zh": "例如，人类通过模仿来学习并做出决定。",
       "words": [
         {
           "word": "example",
@@ -17,7 +17,11 @@
           "pos": "n.",
           "zh": "例子；范例",
           "note": "for example 例如；set an example 树立榜样",
-          "forms": ["examples"]
+          "forms": ["examples"],
+          "family": [
+            { "word": "exemplary", "pos": "adj.", "zh": "模范的；典范的" },
+            { "word": "exemplify", "pos": "v.", "zh": "举例说明；是……的典范" }
+          ]
         },
         {
           "word": "human beings",
@@ -26,11 +30,28 @@
           "note": "空格分隔的固定搭配要整体作为一个词条，不要拆成 human + being 两条"
         },
         {
+          "word": "decide",
+          "phonetic": "/dɪˈsaɪd/",
+          "pos": "v.",
+          "zh": "决定；下定决心",
+          "forms": ["decided", "deciding"],
+          "family": [
+            { "word": "decision", "pos": "n.", "zh": "决定；决心" },
+            { "word": "decisive", "pos": "adj.", "zh": "决定性的；果断的" },
+            { "word": "decisively", "pos": "adv.", "zh": "果断地；决定性地" },
+            { "word": "undecided", "pos": "adj.", "zh": "未决定的；犹豫不决的" }
+          ]
+        },
+        {
           "word": "imitation",
           "phonetic": "/ˌɪmɪˈteɪʃn/",
           "pos": "n.",
           "zh": "模仿；仿效",
-          "note": "learn by imitation 通过模仿学习"
+          "note": "learn by imitation 通过模仿学习",
+          "family": [
+            { "word": "imitate", "pos": "v.", "zh": "模仿；仿效" },
+            { "word": "imitative", "pos": "adj.", "zh": "模仿的；仿效的" }
+          ]
         }
       ]
     }

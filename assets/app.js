@@ -202,12 +202,32 @@
   function normalizeWordEntry(raw) {
     if (typeof raw === 'string') {
       const w = raw.trim();
-      return w ? { word: w, zh: '', pos: '', phonetic: '', note: '', forms: [] } : null;
+      return w ? { word: w, zh: '', pos: '', phonetic: '', note: '', forms: [], family: [] } : null;
     }
     if (!raw || typeof raw !== 'object') return null;
     const word = String(raw.word ?? raw.en ?? raw.term ?? raw.text ?? raw.headword ?? '').trim();
     if (!word) return null;
     const str = (v) => (v == null ? '' : String(v).trim());
+    // family: 同词根派生词 [{word, pos, zh, phonetic?, note?}]
+    let family = [];
+    const rawFamily = raw.family ?? raw.derivatives ?? raw.related;
+    if (Array.isArray(rawFamily)) {
+      family = rawFamily
+        .map((d) => {
+          if (!d) return null;
+          if (typeof d === 'string') return { word: d.trim(), pos: '', zh: '', phonetic: '', note: '' };
+          const dw = String(d.word ?? d.en ?? d.term ?? '').trim();
+          if (!dw) return null;
+          return {
+            word: dw,
+            pos: str(d.pos ?? d.partOfSpeech),
+            zh: str(d.zh ?? d.cn ?? d.meaning),
+            phonetic: str(d.phonetic ?? d.ipa),
+            note: str(d.note ?? d.tip),
+          };
+        })
+        .filter(Boolean);
+    }
     return {
       word,
       zh: str(raw.zh ?? raw.cn ?? raw.meaning ?? raw.translation ?? raw.def ?? raw.definition),
@@ -215,6 +235,7 @@
       phonetic: str(raw.phonetic ?? raw.ipa ?? raw.pronunciation),
       note: str(raw.note ?? raw.tip ?? raw.usage),
       forms: Array.isArray(raw.forms) ? raw.forms.map((f) => String(f).trim()).filter(Boolean) : [],
+      family,
     };
   }
 
@@ -992,6 +1013,47 @@ ${lines.join('\n')}
     $('#wc-zh').textContent = entry && entry.zh ? entry.zh : '';
     $('#wc-note').textContent = entry && entry.note ? entry.note : '';
     $('#wc-note').hidden = !(entry && entry.note);
+
+    // 同词根派生词
+    const familyEl = $('#wc-family');
+    familyEl.innerHTML = '';
+    const fam = entry && Array.isArray(entry.family) ? entry.family.filter((d) => d && d.word) : [];
+    if (fam.length) {
+      familyEl.hidden = false;
+      const label = document.createElement('div');
+      label.className = 'wc-family-label';
+      label.textContent = '同词根派生';
+      familyEl.appendChild(label);
+      for (const d of fam) {
+        const row = document.createElement('div');
+        row.className = 'wc-family-row';
+        const w = document.createElement('span');
+        w.className = 'wc-family-word';
+        w.textContent = d.word;
+        const p = document.createElement('span');
+        p.className = 'wc-family-pos';
+        p.textContent = d.pos || '';
+        const z = document.createElement('span');
+        z.className = 'wc-family-zh';
+        z.textContent = d.zh || '（暂无释义）';
+        row.append(w, p, z);
+        if (d.phonetic) {
+          const ph = document.createElement('span');
+          ph.className = 'wc-family-phon';
+          ph.textContent = d.phonetic;
+          row.appendChild(ph);
+        }
+        if (d.note) {
+          const nt = document.createElement('span');
+          nt.className = 'wc-family-note';
+          nt.textContent = d.note;
+          row.appendChild(nt);
+        }
+        familyEl.appendChild(row);
+      }
+    } else {
+      familyEl.hidden = true;
+    }
 
     const missing = $('#wc-missing');
     const addWrap = $('#wc-add-wrap');
