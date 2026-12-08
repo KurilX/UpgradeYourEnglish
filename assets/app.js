@@ -596,6 +596,21 @@
           if (typeof p.en !== 'string') p.en = String(p.en || '');
           if (typeof p.zh !== 'string') p.zh = String(p.zh || '');
         });
+        // 兼容旧数据：段落级 words 未合并到 article.words 时，补一遍
+        const seen = new Set(article.words.map((w) => keyOf(w.word || '')));
+        for (const p of article.paragraphs) {
+          for (const w of p.words) {
+            const k = keyOf(w.word || '');
+            if (k && !seen.has(k)) {
+              seen.add(k);
+              article.words.push(w);
+            }
+          }
+        }
+        // 兼容旧数据：family 字段缺失时补空数组
+        for (const w of article.words) {
+          if (!Array.isArray(w.family)) w.family = [];
+        }
       }
       if (!state.articles.some((a) => a.id === state.activeId)) {
         state.activeId = state.articles.length ? state.articles[0].id : null;
