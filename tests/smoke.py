@@ -268,42 +268,44 @@ def run():
               article_count(page))
 
         # ---------- 导出备份 → 干净环境恢复 ----------
+        page.click("#btn-data")
+        page.wait_for_timeout(300)
         with page.expect_download(timeout=8000) as dl:
-            page.click("#btn-export-all")
+            page.click("#btn-export-full")
         d = dl.value
         backup_path = SHOT_DIR / d.suggested_filename
         d.save_as(str(backup_path))
         backup = json.loads(backup_path.read_text(encoding="utf-8"))
         check("备份含全部文章", len(backup["articles"]) == 6, len(backup["articles"]))
         check("备份含查词记录", len(backup["lookups"]) >= 3, len(backup["lookups"]))
+        check("备份含 activeId", "activeId" in backup, backup.get("activeId"))
+        page.click("#data-ok")
+        page.wait_for_timeout(200)
 
         ctx2 = browser.new_context(viewport={"width": 1440, "height": 960})
         p2 = ctx2.new_page()
         p2.goto(FILE_URL)
         p2.wait_for_load_state("networkidle")
-        p2.click("#btn-reset-all")
+        p2.click("#btn-data")
+        p2.wait_for_timeout(300)
+        p2.click("#btn-data-reset")
         p2.wait_for_timeout(200)
         p2.click("#confirm-ok")
         p2.wait_for_timeout(300)
         check("清空后是空状态", p2.locator("#empty").is_visible())
-        p2.click("#btn-empty-import")
-        p2.wait_for_selector("#import-text", state="visible")
-        # 备份可能上百 KB，用 JS 直接写入模拟粘贴（Playwright 的 fill 对大文本会超时）
-        p2.evaluate(
-            """(text) => {
-              const ta = document.querySelector('#import-text');
-              ta.value = text;
-              ta.dispatchEvent(new Event('input', { bubbles: true }));
-            }""",
-            backup_path.read_text(encoding="utf-8"),
-        )
-        p2.click("#btn-import-paste")
-        p2.wait_for_timeout(500)
+        p2.click("#data-close")
+        p2.wait_for_timeout(200)
+        # 用数据管理对话框的「导入备份数据」恢复
+        p2.click("#btn-data")
+        p2.wait_for_timeout(300)
+        p2.set_input_files("#data-import-file", str(backup_path))
+        p2.wait_for_timeout(600)
         check("备份恢复文章", article_count(p2) == 6,
               article_count(p2))
         check("备份恢复查词计数", p2.locator("#book-count").inner_text() == str(len(backup["lookups"])),
               p2.locator("#book-count").inner_text())
-        p2.click("#import-close")
+        p2.click("#data-close")
+        p2.wait_for_timeout(200)
         p2.reload()
         p2.wait_for_load_state("networkidle")
         check("恢复后可持久", article_count(p2) == 6)

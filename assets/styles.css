@@ -967,6 +967,62 @@ body.drawer-open { overflow: hidden; }
 .confirm-body { color: var(--ink-soft); font-size: 14px; line-height: 1.7; margin: 12px 0 22px; }
 .dialog-small h2 { font-family: var(--font-serif); font-size: 22px; margin: 4px 0 0; font-weight: 600; }
 
+/* 数据管理对话框 */
+.data-group { margin-top: 16px; }
+.data-group-title {
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.data-actions { display: flex; flex-direction: column; gap: 8px; }
+.data-actions-row { flex-direction: row; gap: 10px; }
+
+.data-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s, background-color .15s;
+}
+.data-btn:hover { border-color: var(--rule-strong); background: var(--paper-2); }
+
+.data-btn-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--paper-3);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.data-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.data-btn-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.data-btn-text small {
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+
 .tabs {
   display: flex; gap: 4px;
   margin: 18px 0 16px;

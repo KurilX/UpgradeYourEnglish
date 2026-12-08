@@ -35,7 +35,8 @@
       <button class="btn ghost book-btn" id="btn-book" type="button" title="打开错题本（快捷键 B）">
         错题本 <span class="badge" id="book-count">0</span>
       </button>
-      <button class="btn solid" id="btn-import" type="button">导入 JSON</button>
+      <button class="btn ghost" id="btn-data" type="button" title="数据管理：导出 / 导入 / 清理">数据</button>
+      <button class="btn solid" id="btn-import" type="button" title="导入文章 JSON（模型产出的内容）">导入文章</button>
     </div>
   </div>
 </header>
@@ -94,10 +95,8 @@
   <div class="site-foot-inner">
     <span class="local-chip"><i aria-hidden="true"></i> LOCAL ONLY</span>
     <span class="site-foot-text">CET-6 精读本 · 一个纯离线的英语精读页</span>
-    <nav class="foot-actions" aria-label="数据与帮助">
+    <nav class="foot-actions" aria-label="帮助">
       <button type="button" class="link-btn" id="btn-help">使用说明</button>
-      <button type="button" class="link-btn" id="btn-export-all">导出备份</button>
-      <button type="button" class="link-btn danger" id="btn-reset-all">清空全部数据</button>
     </nav>
   </div>
 </footer>
@@ -359,6 +358,69 @@
     </div>
     <div class="dialog-actions">
       <button class="btn solid" id="help-ok" type="button">知道了</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 数据管理对话框 -->
+<dialog id="data-dialog" class="dialog dialog-small">
+  <div class="dialog-inner">
+    <header class="dialog-head">
+      <div>
+        <span class="wc-kicker">DATA</span>
+        <h2>数据管理</h2>
+      </div>
+      <button class="icon-btn" id="data-close" type="button" aria-label="关闭数据管理">×</button>
+    </header>
+
+    <p class="panel-hint">「导入文章」是加文章内容，这里是<strong>备份 / 恢复你的个人数据</strong>：文章、错题本、设置、上次打开的文章都会一起导出。</p>
+
+    <div class="data-group">
+      <h3 class="data-group-title">导出</h3>
+      <div class="data-actions">
+        <button class="btn ghost data-btn" id="btn-export-full" type="button">
+          <span class="data-btn-icon" aria-hidden="true">⤓</span>
+          <span class="data-btn-text">
+            <strong>导出全部数据（JSON）</strong>
+            <small>文章 + 错题本 + 设置，换电脑恢复用</small>
+          </span>
+        </button>
+        <button class="btn ghost data-btn" id="btn-export-csv" type="button">
+          <span class="data-btn-icon" aria-hidden="true">⤓</span>
+          <span class="data-btn-text">
+            <strong>导出错题本（CSV）</strong>
+            <small>词、释义、次数，Excel 可打开</small>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="data-group">
+      <h3 class="data-group-title">恢复</h3>
+      <div class="data-actions">
+        <label class="btn ghost data-btn" for="data-import-file">
+          <span class="data-btn-icon" aria-hidden="true">⤒</span>
+          <span class="data-btn-text">
+            <strong>导入备份数据（JSON）</strong>
+            <small>恢复文章 + 错题本 + 设置，会覆盖当前全部数据</small>
+          </span>
+        </label>
+        <input id="data-import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <div class="data-group">
+      <h3 class="data-group-title">清理</h3>
+      <div class="data-actions data-actions-row">
+        <button class="btn tiny ghost" id="btn-data-clear-book" type="button">清空错题本</button>
+        <button class="btn tiny danger" id="btn-data-reset" type="button">清空全部数据</button>
+      </div>
+    </div>
+
+    <div id="data-status" class="import-status" hidden></div>
+
+    <div class="dialog-actions">
+      <button class="btn solid" id="data-ok" type="button">知道了</button>
     </div>
   </div>
 </dialog>

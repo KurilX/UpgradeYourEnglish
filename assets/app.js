@@ -1581,6 +1581,14 @@ ${lines.join('\n')}
     box.textContent = '';
   }
 
+  function clearDataStatus() {
+    const box = $('#data-status');
+    if (box) {
+      box.hidden = true;
+      box.textContent = '';
+    }
+  }
+
   async function handleFiles(fileList) {
     const files = Array.from(fileList || []).filter((f) => /\.json$/i.test(f.name) || f.type === 'application/json');
     if (!files.length) {
@@ -1628,14 +1636,109 @@ ${lines.join('\n')}
   function exportBackup() {
     const payload = {
       app: 'cet6-reader',
-      version: 1,
+      format: 'cet6-reader/backup@2',
+      version: 2,
       exportedAt: new Date().toISOString(),
       articles: state.articles,
       lookups: state.lookups,
+      activeId: state.activeId,
       ui: state.ui,
     };
     download(`cet6-reader-backup-${todayStamp()}.json`, JSON.stringify(payload, null, 2));
     toast('备份已导出');
+    return payload;
+  }
+
+  // 从备份文件恢复全部数据（文章 + 错题本 + 设置 + 上次打开的文章）
+  function setDataStatus(type, html) {
+    const box = $('#data-status');
+    if (!box) return;
+    box.hidden = false;
+    box.className = `import-status ${type}`;
+    box.innerHTML = html;
+  }
+
+  function restoreFullData(raw) {
+    if (!raw || typeof raw !== 'object') {
+      setDataStatus('err', '不是有效的备份文件。');
+      return false;
+    }
+    const hasArticles = Array.isArray(raw.articles);
+    const hasLookups = raw.lookups && typeof raw.lookups === 'object' && !Array.isArray(raw.lookups);
+    if (!hasArticles && !hasLookups) {
+      setDataStatus('err', '备份文件缺少 articles 或 lookups 字段。');
+      return false;
+    }
+
+    const artCount = hasArticles ? raw.articles.length : 0;
+    const lkCount = hasLookups ? Object.keys(raw.lookups).length : 0;
+    const hasActive = typeof raw.activeId === 'string' && raw.activeId;
+
+    // 规范化文章（和导入文章走同一套逻辑）
+    const articles = [];
+    for (const item of (hasArticles ? raw.articles : [])) {
+      try {
+        articles.push(normalizeArticle(item));
+      } catch (err) {
+        console.warn('备份中文章解析失败，跳过', err);
+      }
+    }
+
+    // 合并错题本（备份里的 lookups 是全量替换）
+    const lookups = {};
+    if (hasLookups) {
+      for (const [key, rec] of Object.entries(raw.lookups)) {
+        if (!rec || typeof rec !== 'object') continue;
+        lookups[key] = {
+          key,
+          headword: String(rec.headword || rec.display || key),
+          display: String(rec.display || rec.headword || key),
+          zh: String(rec.zh || ''),
+          pos: String(rec.pos || ''),
+          phonetic: String(rec.phonetic || ''),
+          note: String(rec.note || ''),
+          count: Number(rec.count) || 0,
+          firstAt: Number(rec.firstAt) || Date.now(),
+          lastAt: Number(rec.lastAt) || Date.now(),
+          articles: Array.isArray(rec.articles) ? rec.articles.map(String) : [],
+          perArticle: rec.perArticle && typeof rec.perArticle === 'object' ? rec.perArticle : {},
+        };
+      }
+    }
+
+    // UI 设置
+    const ui = {
+      translation: Boolean(raw.ui && raw.ui.translation),
+      marks: raw.ui && raw.ui.marks === false ? false : true,
+      librarySort: ['order', 'alpha', 'active'].includes(raw.ui && raw.ui.librarySort) ? raw.ui.librarySort : 'order',
+      libraryDir: raw.ui && raw.ui.libraryDir === 'desc' ? 'desc' : 'asc',
+    };
+
+    // 全量替换
+    state = {
+      version: 2,
+      articles,
+      lookups,
+      activeId: hasActive && articles.some((a) => a.id === raw.activeId)
+        ? raw.activeId
+        : (articles.length ? articles[0].id : null),
+      ui,
+    };
+
+    saveState();
+    invalidateCoverage();
+    closeCard();
+    setTranslation(ui.translation);
+    setMarks(ui.marks);
+    renderAll();
+
+    const bits = [];
+    bits.push(`文章 ${articles.length} 篇`);
+    if (lkCount) bits.push(`错题本 ${lkCount} 个词`);
+    if (hasActive) bits.push(`上次打开：${(articles.find((a) => a.id === raw.activeId) || {}).title || raw.activeId}`);
+    setDataStatus('ok', `已恢复 ${bits.join('，')}。`);
+    toast(`已恢复 ${articles.length} 篇文章、${lkCount} 个查词记录`);
+    return true;
   }
 
   function csvEscape(value) {
@@ -1998,14 +2101,54 @@ ${lines.join('\n')}
       toast('文章已删除');
     });
 
-    $('#btn-export-all').addEventListener('click', exportBackup);
-    $('#btn-help').addEventListener('click', () => $('#help-dialog').showModal());
-    $('#help-close').addEventListener('click', () => $('#help-dialog').close());
-    $('#help-ok').addEventListener('click', () => $('#help-dialog').close());
-    $('#btn-reset-all').addEventListener('click', async () => {
+    // 数据管理对话框
+    $('#btn-data').addEventListener('click', () => {
+      clearDataStatus();
+      $('#data-dialog').showModal();
+    });
+    $('#data-close').addEventListener('click', () => $('#data-dialog').close());
+    $('#data-ok').addEventListener('click', () => $('#data-dialog').close());
+    $('#data-dialog').addEventListener('click', (e) => {
+      if (e.target === $('#data-dialog')) $('#data-dialog').close();
+    });
+
+    $('#btn-export-full').addEventListener('click', () => {
+      exportBackup();
+    });
+    $('#btn-export-csv').addEventListener('click', () => {
+      exportBook();
+    });
+
+    $('#data-import-file').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const raw = parseJsonText(await file.text());
+        restoreFullData(raw);
+      } catch (err) {
+        setDataStatus('err', `解析失败：${escapeHtml(err.message)}`);
+      }
+    });
+
+    $('#btn-data-clear-book').addEventListener('click', async () => {
+      const total = Object.keys(state.lookups).length;
+      if (!total) {
+        setDataStatus('ok', '错题本已经是空的。');
+        return;
+      }
+      const ok = await confirmAction('清空错题本？', `会删除全部 ${total} 个查词记录和红色标记，此操作不可撤销。`, '清空');
+      if (!ok) return;
+      state.lookups = {};
+      saveState();
+      renderAll();
+      setDataStatus('ok', `已清空 ${total} 个查词记录。`);
+    });
+
+    $('#btn-data-reset').addEventListener('click', async () => {
       const ok = await confirmAction(
         '清空全部数据？',
-        '所有导入的文章、查词记录、红色标记都会被删除。建议先导出备份。此操作不可撤销。',
+        '所有文章、查词记录、红色标记都会被删除。建议先导出备份。此操作不可撤销。',
         '全部清空'
       );
       if (!ok) return;
@@ -2015,7 +2158,7 @@ ${lines.join('\n')}
         /* ignore */
       }
       state = {
-        version: 1,
+        version: 2,
         articles: [],
         lookups: {},
         activeId: null,
@@ -2027,8 +2170,13 @@ ${lines.join('\n')}
       closeDrawer();
       closeLibrary();
       renderAll();
-      toast('数据已清空');
+      setDataStatus('ok', '全部数据已清空。');
     });
+
+    // 旧入口：导出备份 / 清空数据 → 改由数据管理对话框承载
+    $('#btn-help').addEventListener('click', () => $('#help-dialog').showModal());
+    $('#help-close').addEventListener('click', () => $('#help-dialog').close());
+    $('#help-ok').addEventListener('click', () => $('#help-dialog').close());
 
     $('#confirm-cancel').addEventListener('click', () => settleConfirm(false));
     $('#confirm-ok').addEventListener('click', () => settleConfirm(true));
